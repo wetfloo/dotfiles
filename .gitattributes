@@ -1,4 +1,6 @@
+*.fb2k-dsp text
 /keebs/**/*.zip filter=lfs diff=lfs merge=lfs -text
 /keebs/**/*.bin filter=lfs diff=lfs merge=lfs -text
 /keebs/**/*.exe filter=lfs diff=lfs merge=lfs -text
 /keebs/**/*.pdf filter=lfs diff=lfs merge=lfs -text
+/config_custom/foobar2000/**/*.fth filter=lfs diff=lfs merge=lfs -text
