@@ -24,18 +24,20 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
       "skillPath": "skills/cavecrew/SKILL.md",
-      "skillFolderHash": "e85bda8b46812f2f2030a79d5f825ef0add7fc72",
+      "skillFolderHash": "e2165028c108d999938a3419ab471e07b47ed381",
       "installedAt": "2026-10-07T16:53:18.149Z",
-      "updatedAt": "2026-11-08T00:44:43.545Z"
+      "updatedAt": "2026-11-29T17:21:55.780Z",
+      "commit": "4df9715b97f1e7bfb2d5ca8a25a3a4526a8f977e"
     },
     "caveman-compress": {
       "source": "JuliusBrussee/caveman",
       "sourceType": "github",
       "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
       "skillPath": "skills/caveman-compress/SKILL.md",
-      "skillFolderHash": "ee63a7e76a7f26a3f47b929568035283d89c8964",
+      "skillFolderHash": "daa240a23dd90b80552f231061d497a885699da3",
       "installedAt": "2026-10-07T16:53:18.150Z",
-      "updatedAt": "2026-11-14T12:30:32.373Z"
+      "updatedAt": "2026-11-29T17:21:55.930Z",
+      "commit": "4df9715b97f1e7bfb2d5ca8a25a3a4526a8f977e"
     },
     "caveman-discover": {
       "source": "JuliusBrussee/caveman",
@@ -60,9 +62,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
       "skillPath": "skills/caveman-explore/SKILL.md",
-      "skillFolderHash": "21ae2775d5f2a0a2d6cc89797d75b94c350b8353",
+      "skillFolderHash": "6d6f2c4344e89663d22189f55f0a812d989133cb",
       "installedAt": "2026-10-07T16:53:18.150Z",
-      "updatedAt": "2026-10-07T16:53:18.150Z"
+      "updatedAt": "2026-11-29T17:21:56.052Z",
+      "commit": "4df9715b97f1e7bfb2d5ca8a25a3a4526a8f977e"
     },
     "caveman-help": {
       "source": "JuliusBrussee/caveman",
@@ -124,9 +127,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
       "skillPath": "skills/caveman-stats/SKILL.md",
-      "skillFolderHash": "c7b80bfb2ad324f99f87e0f16a81aca38c5d7257",
+      "skillFolderHash": "95e2371a57cda91058f4a611b8082ea0d0e16683",
       "installedAt": "2026-10-07T16:53:18.152Z",
-      "updatedAt": "2026-10-10T16:33:56.864Z"
+      "updatedAt": "2026-11-29T17:21:56.162Z",
+      "commit": "4df9715b97f1e7bfb2d5ca8a25a3a4526a8f977e"
     },
     "investigate-first": {
       "source": "JuliusBrussee/caveman",
