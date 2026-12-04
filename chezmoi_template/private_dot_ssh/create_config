@@ -1,3 +1,5 @@
 Host github.com
-    HostName github.com
-    IdentityFile ~/.ssh/github
+	User git
+	HostName github.com
+	IdentityFile ~/.ssh/idkey
+	ForwardAgent no
