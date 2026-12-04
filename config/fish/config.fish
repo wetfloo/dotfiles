@@ -145,7 +145,7 @@ function extract --description "Extract various archive formats"
 end
 
 if test -d "$HOME/.docker/bin"
-	fish_add_path "$HOME/.docker/bin"h
+	fish_add_path "$HOME/.docker/bin"
 end
 
 # https://github.com/3rd/image.nvim/tree/4007cddc4cfc1b5ddd49744a38362e7b0432b3a0?tab=readme-ov-file#installing-imagemagick
