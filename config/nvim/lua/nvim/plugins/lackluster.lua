@@ -66,10 +66,10 @@ function M:config(_)
 			},
 		},
 		tweak_background = {
-			normal = color.black,
-			-- normal = "none",
-			-- telescope = "none",
-			-- popup = color.black,
+			-- normal = color.black,
+			normal = "none",
+			telescope = "none",
+			popup = color.black,
 		},
 	})
 
