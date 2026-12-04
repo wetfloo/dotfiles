@@ -63,7 +63,7 @@ cmd-alt-j = [ "focus down --boundaries-action wrap-around-the-workspace", "move-
 cmd-alt-k = [ "focus up --boundaries-action wrap-around-the-workspace", "move-mouse window-lazy-center" ]
 cmd-alt-l = [ "focus right --boundaries-action wrap-around-the-workspace", "move-mouse window-lazy-center" ]
 
-cmd-alt-f = "fullscreen --no-outer-gaps"
+cmd-alt-f = "fullscreen"
 cmd-alt-shift-f = "macos-native-fullscreen"
 cmd-alt-m = "mode move"
 cmd-alt-w = "mode raw" # raw input when needed
