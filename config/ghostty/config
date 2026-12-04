@@ -23,6 +23,7 @@ mouse-hide-while-typing = true
 background-blur = true
 background-opacity = 0.935
 background-blur-radius = 20
+background-opacity-cells = true
 
 title = " "
 
