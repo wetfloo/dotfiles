@@ -23,12 +23,13 @@ automatically-unhide-macos-hidden-apps = true
 preset = "qwerty"
 
 [gaps]
-inner.horizontal = 8
 inner.vertical =   8
-outer.left =       0
-outer.bottom =     8
+inner.horizontal = 8
+
+outer.left =       8
+outer.right =      8
 outer.top =        0
-outer.right =      0
+outer.bottom =     8
 
 [mode.main.binding]
 cmd-alt-t = [ "fullscreen off", "layout tiles horizontal vertical" ]
