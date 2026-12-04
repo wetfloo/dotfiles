@@ -16,12 +16,7 @@ vim.wo.relativenumber = true
 
 vim.wo.signcolumn = "yes"
 
--- Disable netrw, since I'm using neotree
---
--- NOTICE: this prevents spell auto-downloads from working.
--- In order to fix this, comment the lines below, and disable
--- your current filepicker. (Oil, neotree, etc.).
--- You can re-enable downloading dictionaries.
+-- Oil handles directory browsing.
 vim.g.loaded_netrw = 0
 vim.g.loaded_netrwPlugin = 0
 
@@ -265,15 +260,22 @@ vim.keymap.set({ "i", "s" }, "<Esc>", "<Esc>:lua vim.snippet.stop()<CR>", { rema
 vim.o.spell = false
 vim.o.spelllang = "en_us,ru_ru"
 vim.o.spelloptions = "camel"
-vim.fn.mkdir(vim.fn.stdpath("data") .. "site/spell", "p")
+-- lazy.nvim drops missing runtime directories during startup.
+vim.fn.mkdir(vim.fs.joinpath(vim.fn.stdpath("data"), "site"), "p")
+require("nvim.spellfile").config({ confirm = false })
 
 local insert_spell = vim.api.nvim_create_augroup("InsertSpell", { clear = true })
 
 vim.api.nvim_create_autocmd("User", {
 	group = insert_spell,
 	pattern = "InsertModeEnter",
+	nested = true, -- Allow SpellFileMissing to run on first use.
 	callback = function()
-		vim.opt_local.spell = true
+		vim.wo.spell = true
+		-- Neovim 0.12 toggles spell off after downloading a dictionary.
+		if not vim.wo.spell then
+			vim.wo.spell = true
+		end
 	end,
 })
 
