@@ -68,7 +68,7 @@ function M:config(_)
 		tweak_background = {
 			-- normal = color.black,
 			normal = "none",
-			telescope = "none",
+			telescope = color.black,
 			popup = color.black,
 		},
 	})
