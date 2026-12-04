@@ -21,7 +21,11 @@ default-root-container-orientation = "auto"
 
 on-focused-monitor-changed = ["move-mouse monitor-lazy-center"]
 automatically-unhide-macos-hidden-apps = true
-focus-follows-mouse.enabled = true
+
+# This causes issues with floating windows that can fall behind other windows
+# and start popping up randomly. What a shame, because this does seem like
+# a useful feature.
+# focus-follows-mouse.enabled = true
 
 [key-mapping]
 preset = "qwerty"
