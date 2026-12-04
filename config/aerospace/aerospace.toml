@@ -27,13 +27,28 @@ focus-follows-mouse.enabled = true
 preset = "qwerty"
 
 [gaps]
-inner.vertical =   8
-inner.horizontal = 8
+inner.vertical = [
+	{ monitor."Built-in (Retina)? Display" = 0 },
+	8,
+]
+inner.horizontal = [
+	{ monitor."Built-in (Retina)? Display" = 0 },
+	8,
+]
 
-outer.left =       8
-outer.right =      8
-outer.top =        0
-outer.bottom =     8
+outer.left = [
+	{ monitor."Built-in (Retina)? Display" = 0 },
+	8,
+]
+outer.right = [
+	{ monitor."Built-in (Retina)? Display" = 0 },
+	8,
+]
+outer.top = 0
+outer.bottom = [
+	{ monitor."Built-in (Retina)? Display" = 0 },
+	8,
+]
 
 [mode.main.binding]
 cmd-alt-t = [ "fullscreen off", "layout tiles horizontal vertical" ]
