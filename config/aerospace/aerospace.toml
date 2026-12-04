@@ -8,6 +8,7 @@ after-login-command = []
 after-startup-command = []
 
 start-at-login = true
+auto-reload-config = true
 
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
@@ -20,6 +21,7 @@ default-root-container-orientation = "auto"
 
 on-focused-monitor-changed = ["move-mouse monitor-lazy-center"]
 automatically-unhide-macos-hidden-apps = true
+focus-follows-mouse.enabled = true
 
 [key-mapping]
 preset = "qwerty"
