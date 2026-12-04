@@ -2,6 +2,8 @@
 # https://nikitabobko.github.io/AeroSpace/goodies
 # https://nikitabobko.github.io/AeroSpace/commands
 
+config-version = 2
+
 after-login-command = []
 after-startup-command = []
 
