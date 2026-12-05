@@ -33,6 +33,7 @@ Library
 .config/lazygit
 .config/mpd
 .config/ncmpcpp
+.config/neovide
 .config/nvim
 .config/tmux
 .config/topgrade.toml
