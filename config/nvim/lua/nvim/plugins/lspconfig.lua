@@ -97,59 +97,47 @@ local function lsp_attach(args)
 		return desc .. " (LSP)"
 	end
 
-	local function lsp_map(keymap, action)
-		vim.keymap.set(keymap.mode, keymap.keys, action, {
-			desc = lsp_desc(keymap.desc),
-		})
-	end
-
-	local keymaps = require("nvim.keymap").lsp
-
-	lsp_map({ mode = "n", keys = "<leader>c", desc = "Rename" }, vim.lsp.buf.rename)
-	lsp_map({ mode = "n", keys = "<A-CR>", desc = "Code action" }, vim.lsp.buf.code_action)
-	lsp_map({ mode = "n", keys = "<leader>gg", desc = "Go to definition" }, vim.lsp.buf.definition)
-	lsp_map({ mode = "n", keys = "<leader>gd", desc = "Go to declaration" }, vim.lsp.buf.declaration)
-	lsp_map({ mode = "n", keys = "<leader>gu", desc = "Go to usages" }, function()
+	vim.keymap.set("n", "<leader>c", vim.lsp.buf.rename, { desc = lsp_desc("Rename") })
+	vim.keymap.set("n", "<A-CR>", vim.lsp.buf.code_action, { desc = lsp_desc("Code action") })
+	vim.keymap.set("n", "<leader>gg", vim.lsp.buf.definition, { desc = lsp_desc("Go to definition") })
+	vim.keymap.set("n", "<leader>gd", vim.lsp.buf.declaration, { desc = lsp_desc("Go to declaration") })
+	vim.keymap.set("n", "<leader>gu", function()
 		require("telescope.builtin").lsp_references()
-	end)
-	lsp_map({ mode = "n", keys = "<leader>gi", desc = "Go to implementation" }, function()
+	end, { desc = lsp_desc("Go to usages") })
+	vim.keymap.set("n", "<leader>gi", function()
 		require("telescope.builtin").lsp_implementations()
-	end)
-	lsp_map({ mode = "n", keys = "<leader>fd", desc = "Find symbol in the current document" }, function()
+	end, { desc = lsp_desc("Go to implementation") })
+	vim.keymap.set("n", "<leader>fd", function()
 		require("telescope.builtin").lsp_document_symbols()
-	end)
-	lsp_map({ mode = "n", keys = "<leader>fa", desc = "Find dynamic symbol" }, function()
+	end, { desc = lsp_desc("Find symbol in the current document") })
+	vim.keymap.set("n", "<leader>fa", function()
 		require("telescope.builtin").lsp_dynamic_workspace_symbols()
-	end)
-	lsp_map({ mode = "n", keys = "<leader>fs", desc = "Find symbol" }, function()
+	end, { desc = lsp_desc("Find dynamic symbol") })
+	vim.keymap.set("n", "<leader>fs", function()
 		require("telescope.builtin").lsp_workspace_symbols()
-	end)
+	end, { desc = lsp_desc("Find symbol") })
 
-	lsp_map({ mode = "n", keys = "K", desc = "Hover Documentation" }, vim.lsp.buf.hover)
-	lsp_map({ mode = "n", keys = "<leader>K", desc = "Signature Documentation" }, vim.lsp.buf.signature_help)
+	vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = lsp_desc("Hover Documentation") })
+	vim.keymap.set("n", "<leader>K", vim.lsp.buf.signature_help, { desc = lsp_desc("Signature Documentation") })
 
-	lsp_map({ mode = "n", keys = "<C-c>", desc = "Hover error" }, vim.diagnostic.open_float)
-	lsp_map({ mode = "n", keys = "<A-[>", desc = "Show previous diagnostic" }, function()
-		vim.diagnostic.jump({
-			count = -1,
-			float = true,
-		})
-	end)
-	lsp_map({ mode = "n", keys = "<A-]>", desc = "Show next diagnostic" }, function()
-		vim.diagnostic.jump({
-			count = 1,
-			float = true,
-		})
-	end)
+	vim.keymap.set("n", "<C-c>", vim.diagnostic.open_float, { desc = lsp_desc("Hover error") })
+	vim.keymap.set("n", "<A-[>", function()
+		vim.diagnostic.jump({ count = -1, float = true })
+	end, { desc = lsp_desc("Show previous diagnostic") })
+	vim.keymap.set("n", "<A-]>", function()
+		vim.diagnostic.jump({ count = 1, float = true })
+	end, { desc = lsp_desc("Show next diagnostic") })
 
-	lsp_map({ mode = "n", keys = "<leader>wa", desc = "Add workspace directory" }, vim.lsp.buf.add_workspace_folder)
-	lsp_map(
-		{ mode = "n", keys = "<leader>wd", desc = "Remove workspace directory" },
-		vim.lsp.buf.remove_workspace_folder
+	vim.keymap.set("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, { desc = lsp_desc("Add workspace directory") })
+	vim.keymap.set(
+		"n",
+		"<leader>wd",
+		vim.lsp.buf.remove_workspace_folder,
+		{ desc = lsp_desc("Remove workspace directory") }
 	)
-	lsp_map({ mode = "n", keys = "<leader>wl", desc = "Workspace directories list" }, function()
+	vim.keymap.set("n", "<leader>wl", function()
 		print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
-	end)
+	end, { desc = lsp_desc("Workspace directories list") })
 
 	-- Setup progress/status info
 	-- require("lsp-status").on_attach(client)
