@@ -51,9 +51,6 @@ Temporary Items
 # Other
 # =========================
 
-# Ignore os-specific settings
-**/os_local/**
-
 /config/agents/skills/.system/
 
 # Python
