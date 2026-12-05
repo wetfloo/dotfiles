@@ -65,8 +65,8 @@ end
 function M:init()
 	vim.g.format_after_save = false
 	vim.api.nvim_create_user_command("Format", format, { desc = "Format current buffer" })
-	local keymaps = require("nvim.keymap").lsp
-	keymaps.format:map(format, { silent = true, desc = "Format current buffer" })
+
+	vim.keymap.set("n", "<leader>sf", format, { silent = true, desc = "Format current buffer" })
 end
 
 M.opts = {
