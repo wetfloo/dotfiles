@@ -20,12 +20,16 @@ vim.g.neovide_remember_window_size = true
 vim.g.neovide_input_macos_option_key_is_meta = "only_left"
 
 local modes = { "n", "x", "i", "t", "c" }
-vim.keymap.set(modes, "<D-=>", function()
+local modifier = "C"
+if vim.fn.has("mac") == 1 then
+	modifier = "D"
+end
+vim.keymap.set(modes, "<" .. modifier .. "-=>", function()
 	vim.g.neovide_scale_factor = (vim.g.neovide_scale_factor or 1.0) + 0.1
 end)
-vim.keymap.set(modes, "<D-->", function()
+vim.keymap.set(modes, "<" .. modifier .. "-->", function()
 	vim.g.neovide_scale_factor = (vim.g.neovide_scale_factor or 1.0) - 0.1
 end)
-vim.keymap.set(modes, "<D-0>", function()
+vim.keymap.set(modes, "<" .. modifier .. "-0>", function()
 	vim.g.neovide_scale_factor = 1.0
 end)
