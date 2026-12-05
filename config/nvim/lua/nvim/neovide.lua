@@ -1,6 +1,9 @@
 vim.g.neovide_text_gamma = 0
 vim.g.neovide_text_contrast = 0
 
+vim.g.neovide_opacity = 0.935
+vim.g.neovide_window_blurred = true
+
 vim.g.neovide_cursor_animation_length = 0
 vim.g.neovide_cursor_short_animation_length = 0
 
@@ -12,4 +15,15 @@ vim.g.neovide_message_area_drag_selection = true
 
 vim.g.neovide_remember_window_size = true
 
-vim.g.neovide_input_macos_option_key_is_meta = 'only_left'
+vim.g.neovide_input_macos_option_key_is_meta = "only_left"
+
+local modes = { "n", "x", "i", "t", "c" }
+vim.keymap.set(modes, "<D-=>", function()
+	vim.g.neovide_scale_factor = (vim.g.neovide_scale_factor or 1.0) + 0.1
+end)
+vim.keymap.set(modes, "<D-->", function()
+	vim.g.neovide_scale_factor = (vim.g.neovide_scale_factor or 1.0) - 0.1
+end)
+vim.keymap.set(modes, "<D-0>", function()
+	vim.g.neovide_scale_factor = 1.0
+end)

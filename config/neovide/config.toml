@@ -1,5 +1,5 @@
 fork = false
-frame = "full"
+frame = "transparent"
 # grid = "420x240" # mutually exclusive with `size` and `maximized`
 # size = "1200x800" # mutually exclusive with `grid` and `maximized`
 idle = true
@@ -27,7 +27,7 @@ system-fullscreen-hotkey = "" # macOS only
 system-show-all-tabs-hotkey = "" # macOS only
 system-tab-prev-hotkey = "" # macOS only
 system-tab-next-hotkey = "" # macOS only
-title-hidden = false
+title-hidden = true
 vsync = true
 # wayland-app-id = "neovide"
 wsl = false
