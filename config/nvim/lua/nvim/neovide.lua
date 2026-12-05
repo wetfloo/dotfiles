@@ -4,6 +4,8 @@ vim.g.neovide_text_contrast = 0
 vim.g.neovide_opacity = 0.935
 vim.g.neovide_window_blurred = true
 
+vim.g.neovide_remember_window_size = true
+
 vim.g.neovide_cursor_animation_length = 0
 vim.g.neovide_cursor_short_animation_length = 0
 
