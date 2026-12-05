@@ -7,11 +7,6 @@ local record_meta = {
 	end,
 }
 
-M.lsp = {
-	format = { mode = "n", keys = "<leader>sf", desc = "Format current buffer" },
-	-- just using workspace symbols doesn't work with some lsps (pyright, gopls)
-}
-
 M.ftplugin = {
 	validate = { mode = { "n", "x" }, keys = "<leader>sv", desc = "Validate buffer/selection" },
 }
