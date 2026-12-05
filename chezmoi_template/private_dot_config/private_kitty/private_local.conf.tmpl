@@ -1,1 +1,7 @@
-{{- template "kitty_os_local" -}}
+{{ with lookPath "fish" -}}
+shell {{ . }}
+{{ end -}}
+font_family Iosevka Term
+font_size 18
+background_opacity 0.85
+background_blur 64
