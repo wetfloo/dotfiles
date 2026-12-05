@@ -286,3 +286,7 @@ vim.api.nvim_create_autocmd("User", {
 		vim.opt_local.spell = false
 	end,
 })
+
+if vim.g.neovide then
+	require("nvim.neovide")
+end
