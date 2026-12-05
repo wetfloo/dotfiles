@@ -98,7 +98,9 @@ local function lsp_attach(args)
 	end
 
 	local function lsp_map(keymap, action)
-		keymap:map(action, { buffer = bufnr, desc = lsp_desc(keymap.desc) })
+		vim.keymap.set(keymap.mode, keymap.keys, action, {
+			desc = lsp_desc(keymap.desc),
+		})
 	end
 
 	local keymaps = require("nvim.keymap").lsp
