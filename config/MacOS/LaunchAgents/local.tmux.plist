@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<dict>
+		<key>Label</key>
+		<string>local.tmux</string>
+		<key>ProgramArguments</key>
+		<array>
+			<string>/opt/homebrew/bin/tmux</string>
+			<string>-D</string>
+		</array>
+		<key>EnvironmentVariables</key>
+		<dict>
+			<key>SHELL</key>
+			<string>/opt/homebrew/bin/fish</string>
+			<key>PATH</key>
+			<string>/Users/alice/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+		</dict>
+		<key>KeepAlive</key>
+		<true/>
+	</dict>
+</plist>
