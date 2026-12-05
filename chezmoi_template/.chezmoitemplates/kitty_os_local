@@ -1,5 +1,7 @@
 {{ with lookPath "fish" -}}
-command = {{ . }}
+shell {{ . }}
 {{ end -}}
-font-family = "Iosevka Term"
-font-size = 18
+font_family Iosevka Term
+font_size 18
+background_opacity 0.85
+background_blur 64
