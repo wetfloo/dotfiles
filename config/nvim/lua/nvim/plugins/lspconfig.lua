@@ -105,46 +105,49 @@ local function lsp_attach(args)
 
 	local keymaps = require("nvim.keymap").lsp
 
-	lsp_map(keymaps.rename, vim.lsp.buf.rename)
-	lsp_map(keymaps.code_action, vim.lsp.buf.code_action)
-	lsp_map(keymaps.goto_definition, vim.lsp.buf.definition)
-	lsp_map(keymaps.goto_declaration, vim.lsp.buf.declaration)
-	lsp_map(keymaps.goto_usages, function()
+	lsp_map({ mode = "n", keys = "<leader>c", desc = "Rename" }, vim.lsp.buf.rename)
+	lsp_map({ mode = "n", keys = "<A-CR>", desc = "Code action" }, vim.lsp.buf.code_action)
+	lsp_map({ mode = "n", keys = "<leader>gg", desc = "Go to definition" }, vim.lsp.buf.definition)
+	lsp_map({ mode = "n", keys = "<leader>gd", desc = "Go to declaration" }, vim.lsp.buf.declaration)
+	lsp_map({ mode = "n", keys = "<leader>gu", desc = "Go to usages" }, function()
 		require("telescope.builtin").lsp_references()
 	end)
-	lsp_map(keymaps.goto_implementation, function()
+	lsp_map({ mode = "n", keys = "<leader>gi", desc = "Go to implementation" }, function()
 		require("telescope.builtin").lsp_implementations()
 	end)
-	lsp_map(keymaps.find_symbol_current_buf, function()
+	lsp_map({ mode = "n", keys = "<leader>fd", desc = "Find symbol in the current document" }, function()
 		require("telescope.builtin").lsp_document_symbols()
 	end)
-	lsp_map(keymaps.find_dynamic_symbol, function()
+	lsp_map({ mode = "n", keys = "<leader>fa", desc = "Find dynamic symbol" }, function()
 		require("telescope.builtin").lsp_dynamic_workspace_symbols()
 	end)
-	lsp_map(keymaps.find_symbol, function()
+	lsp_map({ mode = "n", keys = "<leader>fs", desc = "Find symbol" }, function()
 		require("telescope.builtin").lsp_workspace_symbols()
 	end)
 
-	lsp_map(keymaps.hover_documentation, vim.lsp.buf.hover)
-	lsp_map(keymaps.signature_documentation, vim.lsp.buf.signature_help)
+	lsp_map({ mode = "n", keys = "K", desc = "Hover Documentation" }, vim.lsp.buf.hover)
+	lsp_map({ mode = "n", keys = "<leader>K", desc = "Signature Documentation" }, vim.lsp.buf.signature_help)
 
-	lsp_map(keymaps.diagnostic_hover, vim.diagnostic.open_float)
-	lsp_map(keymaps.diagnostic_prev, function()
+	lsp_map({ mode = "n", keys = "<C-c>", desc = "Hover error" }, vim.diagnostic.open_float)
+	lsp_map({ mode = "n", keys = "<A-[>", desc = "Show previous diagnostic" }, function()
 		vim.diagnostic.jump({
 			count = -1,
 			float = true,
 		})
 	end)
-	lsp_map(keymaps.diagnostic_next, function()
+	lsp_map({ mode = "n", keys = "<A-]>", desc = "Show next diagnostic" }, function()
 		vim.diagnostic.jump({
 			count = 1,
 			float = true,
 		})
 	end)
 
-	lsp_map(keymaps.workspace_dir_add, vim.lsp.buf.add_workspace_folder)
-	lsp_map(keymaps.workspace_dir_remove, vim.lsp.buf.remove_workspace_folder)
-	lsp_map(keymaps.workspace_dir_list, function()
+	lsp_map({ mode = "n", keys = "<leader>wa", desc = "Add workspace directory" }, vim.lsp.buf.add_workspace_folder)
+	lsp_map(
+		{ mode = "n", keys = "<leader>wd", desc = "Remove workspace directory" },
+		vim.lsp.buf.remove_workspace_folder
+	)
+	lsp_map({ mode = "n", keys = "<leader>wl", desc = "Workspace directories list" }, function()
 		print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
 	end)
 
