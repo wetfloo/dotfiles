@@ -7,27 +7,27 @@ directly.
 
 ## Setup
 
-Install [`chezmoi`](https://www.chezmoi.io/install/),
-then initialize an existing checkout from its root:
+Install [chezmoi](https://www.chezmoi.io/install/) and [Git LFS](https://git-lfs.com/).
+
+On macOS, run:
 
 ```sh
-chezmoi init --source "$PWD"
+brew install chezmoi git-lfs
+```
+
+On Windows, enable
+[Developer Mode](https://www.chezmoi.io/user-guide/machines/windows/#create-symlinks)
+before applying dotfiles so chezmoi can create symlinks such as `~/AppData/Local/nvim`.
+
+### New machine
+
+```sh
+git lfs install
+chezmoi init --git-lfs git@github.com:wetfloo/dotfiles.git
 chezmoi diff
 chezmoi apply
 chezmoi verify
 ```
-
-On another machine, after committing and pushing the setup:
-
-```sh
-chezmoi init git@github.com:wetfloo/dotfiles.git
-chezmoi diff
-chezmoi apply
-```
-
-On Windows, before applying,
-enable [Developer Mode](https://www.chezmoi.io/user-guide/machines/windows/#create-symlinks)
-Native paths such as `~/AppData/Local/nvim` require it.
 
 ## Usage
 
@@ -35,6 +35,12 @@ Edit the existing configuration directories
 or their deployed symlinks, then commit normally.
 Run `chezmoi apply` after changing link definitions. On other machines,
 `chezmoi update` pulls and applies committed changes.
+
+Add wallpapers to `pictures/wallpapers/` and profile pictures to `pictures/profiles/`.
+Use `git add`, `git commit`, and `git push` as usual.
+The [`.gitattributes`](.gitattributes) rules cover every file under `pictures/`
+and the older, pre-migration `wallpapers/` directory.
+Run `git lfs ls-files` to see which files use LFS.
 
 ### Example
 
