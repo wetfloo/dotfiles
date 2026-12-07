@@ -4,10 +4,7 @@ local M = {
 	"lukas-reineke/indent-blankline.nvim",
 }
 
-M.event = {
-	"BufReadPost",
-	"BufNewFile",
-}
+M.event = "BufEnter"
 
 M.main = "ibl"
 
