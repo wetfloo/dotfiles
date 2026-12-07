@@ -26,6 +26,14 @@ M.opts = {
 	},
 	exclude = {
 		filetypes = {
+			"lspinfo",
+			"packer",
+			"checkhealth",
+			"help",
+			"man",
+			"gitcommit",
+			"TelescopePrompt",
+			"TelescopeResults",
 			"oil",
 			"fugitive",
 			"fugitiveblame",
