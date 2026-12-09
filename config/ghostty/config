@@ -2,7 +2,7 @@ config-file = ?config_local
 
 keybind = super+e=toggle_secure_input
 
-adjust-cell-height = 20%
+adjust-cell-height = 0%
 adjust-cursor-height = 20%
 
 # this breaks a lot of themes, allowing white text on light background https://github.com/ghostty-org/ghostty/discussions/3869
