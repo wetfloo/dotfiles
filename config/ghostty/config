@@ -1,3 +1,5 @@
+#vim: set ft=ghostty:
+
 config-file = ?config_local
 
 keybind = super+e=toggle_secure_input
