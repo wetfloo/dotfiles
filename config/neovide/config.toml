@@ -35,7 +35,7 @@ wsl = false
 # x11-wm-class-instance = "neovide"
 
 [font]
-normal = ["IoskeleyMonoTerm NF", "Iosevka Term", "Iosevka Fixed", "Iosevka", "monospace"]
+normal = ["IoskeleyMonoTerm NF", "IoskeleyMonoTerm Nerd Font", "Iosevka Term", "Iosevka Fixed", "Iosevka", "monospace"]
 size = 18.0
 
 [box-drawing]
