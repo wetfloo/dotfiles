@@ -48,7 +48,7 @@ vim.keymap.set("x", "p", '"_dp')
 vim.keymap.set("x", "P", '"_dP')
 
 if not vim.g.neovide then
-	vim.opt.guifont = "IoskeleyMonoTerm NF SC,Iosevka Term,Iosevka Fixed,Iosevka,monospace"
+	vim.opt.guifont = "IoskeleyMonoTerm NF,Iosevka Term,Iosevka Fixed,Iosevka,monospace"
 end
 
 vim.api.nvim_create_autocmd("TextYankPost", {
