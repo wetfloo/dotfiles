@@ -35,7 +35,6 @@ wsl = false
 # x11-wm-class-instance = "neovide"
 
 [font]
-# Will use the bundled Fira Code Nerd Font by default
 normal = ["IoskeleyMonoTerm NF", "Iosevka Term", "Iosevka Fixed", "Iosevka", "monospace"]
 size = 18.0
 
