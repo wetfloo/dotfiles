@@ -10,6 +10,11 @@ adjust-cursor-height = 10%
 
 theme = light:"Builtin Light",dark:"Paul Millr"
 
+font-family = "IoskeleyMonoTerm Nerd Font"
+font-style = "SemiCondensed"
+font-style-bold = "SemiCondensed Bold"
+font-style-italic = "SemiCondensed Italic"
+font-style-bold-italic = "SemiCondensed Bold Italic"
 font-thicken = true
 
 cursor-style-blink = false
