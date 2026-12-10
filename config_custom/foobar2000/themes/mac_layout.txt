@@ -1,4 +1,4 @@
-splitter horizontal style=thin font-name="Iosevka"
+splitter horizontal style=thin font-name="Ioskeley Mono"
  playback-controls
  splitter vertical style=thin
   splitter horizontal style=thin NSSplitViewItem.canCollapse NSSplitViewItem.behavior=NSSplitViewItemBehaviorSidebar
