@@ -139,7 +139,7 @@ function extract --description "Extract various archive formats"
 	end
 end
 
-if test -d "$HOME/.docker/bin"
+if test -d "$HOME/.docker/bin"; and not contains -- "$HOME/.docker/bin" $fish_user_paths
 	fish_add_path "$HOME/.docker/bin"
 end
 
