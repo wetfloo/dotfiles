@@ -10,3 +10,4 @@
 !.stylua.toml
 !/.github/*
 !/.changelog/*
+!.chezmoitemplates/
