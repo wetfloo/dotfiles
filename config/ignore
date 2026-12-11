@@ -13,4 +13,5 @@
 !/.github/*
 !/.changelog/*
 !.chezmoitemplates/
+!.chezmoiignore
 !.bash_profile
