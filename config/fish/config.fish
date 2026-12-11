@@ -20,21 +20,21 @@ for file in ~/.config/fish/os_local/*.fish
 	source $file
 end
 
-if type -q sccache
-	set -x RUSTC_WRAPPER sccache
-end
-
-if type -q brew
-	eval $(brew shellenv fish)
-end
-
-if type -q zoxide
-	zoxide init fish | source
+if test -x "/opt/homebrew/bin/brew"
+	/opt/homebrew/bin/brew shellenv fish | source
 end
 
 if test -d /opt/homebrew/opt/llvm
 	set -x LDFLAGS "-L/opt/homebrew/opt/llvm/lib $LDFLAGS"
 	set -x CPPFLAGS "-L/opt/homebrew/opt/llvm/include $CPPFLAGS"
+end
+
+if type -q sccache
+	set -x RUSTC_WRAPPER sccache
+end
+
+if type -q zoxide
+	zoxide init fish | source
 end
 
 if type -q nvim
