@@ -1,3 +1,5 @@
 # vim: set ft=bash:
 
-
+if [ -x "/opt/homebrew/bin/brew" ]; then
+	eval "$(brew shellenv bash)"
+fi
