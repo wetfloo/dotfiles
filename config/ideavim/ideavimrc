@@ -1,4 +1,4 @@
-" vim:ft=vimrc
+" vim: set ft=vim
 
 let mapleader = " "
 function! s:is_intellij()
