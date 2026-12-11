@@ -1,3 +1,5 @@
+# vim: set ft=gitignore:
+
 !.editorconfig
 !.*ignore
 !*.*env
