@@ -46,12 +46,14 @@ local function jump_most_severe(opts)
 		}, opts)
 	end
 
-	local diagnostic = vim.diagnostic.jump(opts_for_severity(vim.diagnostic.severity.ERROR))
+	local diagnostic =
+		vim.diagnostic.jump(opts_for_severity(vim.diagnostic.severity.ERROR))
 	if diagnostic ~= nil then
 		return
 	end
 
-	diagnostic = vim.diagnostic.jump(opts_for_severity(vim.diagnostic.severity.WARN))
+	diagnostic =
+		vim.diagnostic.jump(opts_for_severity(vim.diagnostic.severity.WARN))
 	if diagnostic ~= nil then
 		return
 	end
@@ -71,7 +73,11 @@ local function lsp_attach(args)
 	local bufnr = args.buf
 
 	-- Enable completion triggered by <c-x><c-o>
-	vim.api.nvim_set_option_value("omnifunc", "v:lua.vim.lsp.omnifunc", { buf = bufnr })
+	vim.api.nvim_set_option_value(
+		"omnifunc",
+		"v:lua.vim.lsp.omnifunc",
+		{ buf = bufnr }
+	)
 
 	local function get_line_diagnostics()
 		vim.diagnostic.get(bufnr, { lnum = vim.fn.line(".") })
@@ -97,10 +103,30 @@ local function lsp_attach(args)
 		return desc .. " (LSP)"
 	end
 
-	vim.keymap.set("n", "<leader>c", vim.lsp.buf.rename, { desc = lsp_desc("Rename") })
-	vim.keymap.set("n", "<A-CR>", vim.lsp.buf.code_action, { desc = lsp_desc("Code action") })
-	vim.keymap.set("n", "<leader>gg", vim.lsp.buf.definition, { desc = lsp_desc("Go to definition") })
-	vim.keymap.set("n", "<leader>gd", vim.lsp.buf.declaration, { desc = lsp_desc("Go to declaration") })
+	vim.keymap.set(
+		"n",
+		"<leader>c",
+		vim.lsp.buf.rename,
+		{ desc = lsp_desc("Rename") }
+	)
+	vim.keymap.set(
+		"n",
+		"<A-CR>",
+		vim.lsp.buf.code_action,
+		{ desc = lsp_desc("Code action") }
+	)
+	vim.keymap.set(
+		"n",
+		"<leader>gg",
+		vim.lsp.buf.definition,
+		{ desc = lsp_desc("Go to definition") }
+	)
+	vim.keymap.set(
+		"n",
+		"<leader>gd",
+		vim.lsp.buf.declaration,
+		{ desc = lsp_desc("Go to declaration") }
+	)
 	vim.keymap.set("n", "<leader>gu", function()
 		require("telescope.builtin").lsp_references()
 	end, { desc = lsp_desc("Go to usages") })
@@ -117,10 +143,25 @@ local function lsp_attach(args)
 		require("telescope.builtin").lsp_workspace_symbols()
 	end, { desc = lsp_desc("Find symbol") })
 
-	vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = lsp_desc("Hover Documentation") })
-	vim.keymap.set("n", "<leader>K", vim.lsp.buf.signature_help, { desc = lsp_desc("Signature Documentation") })
+	vim.keymap.set(
+		"n",
+		"K",
+		vim.lsp.buf.hover,
+		{ desc = lsp_desc("Hover Documentation") }
+	)
+	vim.keymap.set(
+		"n",
+		"<leader>K",
+		vim.lsp.buf.signature_help,
+		{ desc = lsp_desc("Signature Documentation") }
+	)
 
-	vim.keymap.set("n", "<C-c>", vim.diagnostic.open_float, { desc = lsp_desc("Hover error") })
+	vim.keymap.set(
+		"n",
+		"<C-c>",
+		vim.diagnostic.open_float,
+		{ desc = lsp_desc("Hover error") }
+	)
 	vim.keymap.set("n", "<A-[>", function()
 		vim.diagnostic.jump({ count = -1, float = true })
 	end, { desc = lsp_desc("Show previous diagnostic") })
@@ -128,7 +169,12 @@ local function lsp_attach(args)
 		vim.diagnostic.jump({ count = 1, float = true })
 	end, { desc = lsp_desc("Show next diagnostic") })
 
-	vim.keymap.set("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, { desc = lsp_desc("Add workspace directory") })
+	vim.keymap.set(
+		"n",
+		"<leader>wa",
+		vim.lsp.buf.add_workspace_folder,
+		{ desc = lsp_desc("Add workspace directory") }
+	)
 	vim.keymap.set(
 		"n",
 		"<leader>wd",
@@ -171,7 +217,13 @@ function M:config(_)
 		handlers = {
 			-- See: https://github.com/neovim/neovim/issues/31430
 			["client/registerCapability"] = function(err, result, ctx, config)
-				local default_result = vim.lsp.handlers["client/registerCapability"](err, result, ctx, config)
+				local default_result =
+					vim.lsp.handlers["client/registerCapability"](
+						err,
+						result,
+						ctx,
+						config
+					)
 				for_all_attached_buffers(ctx, reset_defaults)
 				return default_result
 			end,

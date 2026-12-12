@@ -41,11 +41,16 @@ function M:init()
 			fn()
 		end, { desc = desc })
 
-		vim.keymap.set("n", "<leader>" .. uppered, "'<leader>" .. keys .. "' . \"\" . expand('<cword>')", {
-			desc = desc,
-			remap = true,
-			expr = true,
-		})
+		vim.keymap.set(
+			"n",
+			"<leader>" .. uppered,
+			"'<leader>" .. keys .. "' . \"\" . expand('<cword>')",
+			{
+				desc = desc,
+				remap = true,
+				expr = true,
+			}
+		)
 
 		vim.keymap.set("x", "<leader>" .. uppered, function()
 			fn()
@@ -57,7 +62,7 @@ function M:init()
 			"<leader>" .. keys,
 			-- This is a hack too, since I couldn't find a way
 			-- to feed keys in a blocking fashion consistently.
-			'"zygv<leader>' .. keys .. "z",
+			"\"zygv<leader>" .. keys .. "z",
 			{
 				desc = desc,
 				remap = true,
@@ -72,10 +77,16 @@ function M:init()
 		require("telescope.builtin").live_grep({ grep_open_files = true })
 	end, "Find with grep in open buffers")
 	map_under_cursor("fhf", function()
-		require("telescope.builtin").find_files({ hidden = true, no_ignore = true })
+		require("telescope.builtin").find_files({
+			hidden = true,
+			no_ignore = true,
+		})
 	end, "Find hidden files")
 	map_under_cursor("fhg", function()
-		require("telescope.builtin").live_grep({ hidden = true, no_ignore = true })
+		require("telescope.builtin").live_grep({
+			hidden = true,
+			no_ignore = true,
+		})
 	end, "Find with grep")
 	map_under_cursor("ff", function()
 		require("telescope.builtin").find_files()

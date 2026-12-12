@@ -22,7 +22,8 @@ function M.find_open_wins_with_ft(ft)
 
 	local result = {}
 	for win, buf in pairs(bufs) do
-		local filetype = vim.api.nvim_get_option_value("filetype", { buf = buf })
+		local filetype =
+			vim.api.nvim_get_option_value("filetype", { buf = buf })
 		if filetype == ft then
 			table.insert(result, win)
 		end
@@ -159,7 +160,11 @@ function is_dark_mode:init_query_command()
 			local sudo_user = vim.env.SUDO_USER
 
 			if sudo_user ~= nil then
-				self.query_command = vim.tbl_extend("keep", { "su", "-", sudo_user, "-c" }, self.query_command)
+				self.query_command = vim.tbl_extend(
+					"keep",
+					{ "su", "-", sudo_user, "-c" },
+					self.query_command
+				)
 			else
 				error([[
                 auto-dark-mode.nvim:
@@ -203,7 +208,8 @@ setmetatable(is_dark_mode, {
 			self:init_query_command()
 		end
 
-		local query_result = vim.system(self.query_command, { text = true }):wait()
+		local query_result = vim.system(self.query_command, { text = true })
+			:wait()
 		return self:parse_query_response(vim.trim(query_result.stdout or ""))
 	end,
 })

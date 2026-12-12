@@ -37,7 +37,13 @@ M.opts = {
 		return { "treesitter", "indent" }
 	end,
 	-- https://github.com/kevinhwang91/nvim-ufo/tree/6f2ccdf2da390d62f8f9e15fc5ddbcbd312e1e66#customize-fold-text
-	fold_virt_text_handler = function(virt_text, line_num, end_line_num, width, truncate)
+	fold_virt_text_handler = function(
+		virt_text,
+		line_num,
+		end_line_num,
+		width,
+		truncate
+	)
 		local result = {}
 		local suffix = (" 󰘕 %d "):format(end_line_num - line_num)
 		local suffix_width = vim.fn.strdisplaywidth(suffix)
@@ -55,7 +61,8 @@ M.opts = {
 				chunk_width = vim.fn.strdisplaywidth(chunk_text)
 				-- str width returned from truncate() may less than 2nd argument, need padding
 				if cur_width + chunk_width < target_width then
-					suffix = suffix .. (" "):rep(target_width - cur_width - chunk_width)
+					suffix = suffix
+						.. (" "):rep(target_width - cur_width - chunk_width)
 				end
 				break
 			end

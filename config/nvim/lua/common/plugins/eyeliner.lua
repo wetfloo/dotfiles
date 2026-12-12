@@ -16,8 +16,16 @@ M.keys = {
 }
 
 function M:init()
-	vim.api.nvim_set_hl(0, "EyelinerPrimary", { fg = "#fa579c", bold = true, underline = false })
-	vim.api.nvim_set_hl(0, "EyelinerSecondary", { fg = "#add149", bold = true, underline = false })
+	vim.api.nvim_set_hl(
+		0,
+		"EyelinerPrimary",
+		{ fg = "#fa579c", bold = true, underline = false }
+	)
+	vim.api.nvim_set_hl(
+		0,
+		"EyelinerSecondary",
+		{ fg = "#add149", bold = true, underline = false }
+	)
 end
 
 M.opts = {
