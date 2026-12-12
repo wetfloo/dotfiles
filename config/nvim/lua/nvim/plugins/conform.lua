@@ -14,9 +14,10 @@ local always_formatters = {
 }
 
 local function has_lsp_format(bufnr)
-	local lsp_format_clients = require("conform.lsp_format").get_format_clients({
-		bufnr = bufnr,
-	})
+	local lsp_format_clients =
+		require("conform.lsp_format").get_format_clients({
+			bufnr = bufnr,
+		})
 	return #lsp_format_clients > 0
 end
 
@@ -64,9 +65,18 @@ end
 
 function M:init()
 	vim.g.format_after_save = false
-	vim.api.nvim_create_user_command("Format", format, { desc = "Format current buffer" })
+	vim.api.nvim_create_user_command(
+		"Format",
+		format,
+		{ desc = "Format current buffer" }
+	)
 
-	vim.keymap.set("n", "<leader>sf", format, { silent = true, desc = "Format current buffer" })
+	vim.keymap.set(
+		"n",
+		"<leader>sf",
+		format,
+		{ silent = true, desc = "Format current buffer" }
+	)
 end
 
 M.opts = {

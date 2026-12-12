@@ -32,23 +32,54 @@ vim.keymap.set("x", ">", ">gv", { desc = "Indent left" })
 
 -- Yank/delete/change to the start of the line
 
-vim.keymap.set("n", "<leader>Y", "y0`]", { desc = "Yank to the start of the line" })
-vim.keymap.set("n", "<leader>C", "c0", { desc = "Change to the start of the line" })
-vim.keymap.set("n", "<leader>D", "d0", { desc = "Delete to the start of the line" })
+vim.keymap.set(
+	"n",
+	"<leader>Y",
+	"y0`]",
+	{ desc = "Yank to the start of the line" }
+)
+vim.keymap.set(
+	"n",
+	"<leader>C",
+	"c0",
+	{ desc = "Change to the start of the line" }
+)
+vim.keymap.set(
+	"n",
+	"<leader>D",
+	"d0",
+	{ desc = "Delete to the start of the line" }
+)
 
 -- Plus register made convenient
 
-vim.keymap.set({ "n", "x" }, "<leader>y", '"+y', { desc = "Yank to + register" })
-vim.keymap.set({ "n", "x" }, "<leader>d", '"+d', { desc = "Delete to + register" })
-vim.keymap.set({ "n", "x" }, "<leader>p", '"+p', { desc = "Paste from + register" })
+vim.keymap.set(
+	{ "n", "x" },
+	"<leader>y",
+	"\"+y",
+	{ desc = "Yank to + register" }
+)
+vim.keymap.set(
+	{ "n", "x" },
+	"<leader>d",
+	"\"+d",
+	{ desc = "Delete to + register" }
+)
+vim.keymap.set(
+	{ "n", "x" },
+	"<leader>p",
+	"\"+p",
+	{ desc = "Paste from + register" }
+)
 
 -- Paste over the text without losing current unnamed register
 
-vim.keymap.set("x", "p", '"_dp')
-vim.keymap.set("x", "P", '"_dP')
+vim.keymap.set("x", "p", "\"_dp")
+vim.keymap.set("x", "P", "\"_dP")
 
 if not vim.g.neovide then
-	vim.opt.guifont = "IoskeleyMonoTerm NF,IoskeleyMonoTerm Nerd Font,Iosevka Term,Iosevka Fixed,Iosevka,monospace"
+	vim.opt.guifont =
+		"IoskeleyMonoTerm NF,IoskeleyMonoTerm Nerd Font,Iosevka Term,Iosevka Fixed,Iosevka,monospace"
 end
 
 vim.api.nvim_create_autocmd("TextYankPost", {
@@ -85,7 +116,8 @@ vim.api.nvim_create_autocmd("ModeChanged", {
 	end,
 })
 
-local trailing_whitespace = vim.api.nvim_create_augroup("TrailingWhitespace", { clear = true })
+local trailing_whitespace =
+	vim.api.nvim_create_augroup("TrailingWhitespace", { clear = true })
 
 local hl_trailing_exclude_filetypes = {
 	diff = true,

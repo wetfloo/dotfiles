@@ -50,15 +50,27 @@ end
 
 function M:init()
 	-- Toggle mappings
-	vim.keymap.set("n", "<leader>st", function()
-		if vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()] ~= nil then
-			vim.treesitter.stop()
-			vim.print("Turned off treesitter highlighting...")
-		else
-			vim.treesitter.start()
-			vim.print("Turned on treesitter highlighting...")
-		end
-	end, { noremap = true, silent = true, desc = "Toggle treesitter highlighting" })
+	vim.keymap.set(
+		"n",
+		"<leader>st",
+		function()
+			if
+				vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()]
+				~= nil
+			then
+				vim.treesitter.stop()
+				vim.print("Turned off treesitter highlighting...")
+			else
+				vim.treesitter.start()
+				vim.print("Turned on treesitter highlighting...")
+			end
+		end,
+		{
+			noremap = true,
+			silent = true,
+			desc = "Toggle treesitter highlighting",
+		}
+	)
 end
 
 return M

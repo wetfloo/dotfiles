@@ -21,7 +21,11 @@ M.event = {
 M.opts = {
 	-- See :h blink-cmp-config-keymap for defining your own keymap
 	keymap = {
-		["<C-k>"] = { "show_documentation", "hide_documentation", "fallback_to_mappings" },
+		["<C-k>"] = {
+			"show_documentation",
+			"hide_documentation",
+			"fallback_to_mappings",
+		},
 		["<C-e>"] = { "show", "hide", "fallback" },
 		["<CR>"] = { "accept", "fallback" },
 

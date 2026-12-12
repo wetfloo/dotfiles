@@ -59,18 +59,53 @@ end, { desc = "Next quickfix entry" })
 
 -- Making it more comfortable to work with mutliple splits.
 -- The rest of keybinds are provided by the tmux plugin.
-vim.keymap.set("n", "<leader>dv", "<C-w>v", { desc = "Divide (split) vertically" })
-vim.keymap.set("n", "<leader>dh", "<C-w>s", { desc = "Divide (split) horizontally" })
+vim.keymap.set(
+	"n",
+	"<leader>dv",
+	"<C-w>v",
+	{ desc = "Divide (split) vertically" }
+)
+vim.keymap.set(
+	"n",
+	"<leader>dh",
+	"<C-w>s",
+	{ desc = "Divide (split) horizontally" }
+)
 vim.keymap.set("n", "<leader>du", function()
 	vim.cmd("on")
 end, { desc = "Close all other windows (unsplit)" })
 
 -- Move around buffers as if they're tabs
-vim.keymap.set("n", "<A-,>", ":bprev<CR>", { desc = "Go to the previous buffer", silent = true })
-vim.keymap.set("n", "<A-.>", ":bnext<CR>", { desc = "Go to the next buffer", silent = true })
-vim.keymap.set("n", "<A-d>", ":Bdelete<CR>", { desc = "Delete the current buffer", silent = true })
-vim.keymap.set("n", "<A-D>", ":Bdelete!<CR>", { desc = "Force delete the current buffer", silent = true })
-vim.keymap.set("n", "<A-BS>", "<C-w>q", { desc = "Close current window", silent = true })
+vim.keymap.set(
+	"n",
+	"<A-,>",
+	":bprev<CR>",
+	{ desc = "Go to the previous buffer", silent = true }
+)
+vim.keymap.set(
+	"n",
+	"<A-.>",
+	":bnext<CR>",
+	{ desc = "Go to the next buffer", silent = true }
+)
+vim.keymap.set(
+	"n",
+	"<A-d>",
+	":Bdelete<CR>",
+	{ desc = "Delete the current buffer", silent = true }
+)
+vim.keymap.set(
+	"n",
+	"<A-D>",
+	":Bdelete!<CR>",
+	{ desc = "Force delete the current buffer", silent = true }
+)
+vim.keymap.set(
+	"n",
+	"<A-BS>",
+	"<C-w>q",
+	{ desc = "Close current window", silent = true }
+)
 vim.keymap.set("n", "<C-S>", function()
 	vim.cmd("w")
 end, { desc = "Save buffer changes" })
@@ -126,10 +161,30 @@ word_wrap_remap("_", { replacement = "^" })
 -- vim.keymap.set({ 'n', 'x' }, '<Down>', "v:count == 0 ? 'gjzz' : 'j'", { expr = true, silent = true })
 
 -- Move selected stuff around
-vim.keymap.set("n", "<A-p>", ":mo -2<CR>==", { desc = "Move current line one line up", silent = true })
-vim.keymap.set("n", "<A-n>", ":mo +1<CR>==", { desc = "Move current line one line down", silent = true })
-vim.keymap.set("x", "<A-p>", ":'<,'> mo -2<CR>gv=gv", { desc = "Move selection one line up", silent = true })
-vim.keymap.set("x", "<A-n>", ":'<,'> mo '>+<CR>gv=gv", { desc = "Move selection one line down", silent = true })
+vim.keymap.set(
+	"n",
+	"<A-p>",
+	":mo -2<CR>==",
+	{ desc = "Move current line one line up", silent = true }
+)
+vim.keymap.set(
+	"n",
+	"<A-n>",
+	":mo +1<CR>==",
+	{ desc = "Move current line one line down", silent = true }
+)
+vim.keymap.set(
+	"x",
+	"<A-p>",
+	":'<,'> mo -2<CR>gv=gv",
+	{ desc = "Move selection one line up", silent = true }
+)
+vim.keymap.set(
+	"x",
+	"<A-n>",
+	":'<,'> mo '>+<CR>gv=gv",
+	{ desc = "Move selection one line down", silent = true }
+)
 
 vim.keymap.set("x", "<C-a>", "<C-a>gv")
 vim.keymap.set("x", "<C-x>", "<C-x>gv")
@@ -141,7 +196,7 @@ local function yank_file_local(keys, expand_str, obj_desc)
 		-- TODO: this is a temp solution until I find a way to
 		-- perform yanking of arbitrary text into registers
 		-- instead of settings those registers manually
-		vim.fn.setreg('"', path)
+		vim.fn.setreg("\"", path)
 		vim.fn.setreg("0", path)
 	end, { desc = "Yank " .. obj_desc })
 end
@@ -250,7 +305,12 @@ vim.opt.sessionoptions:append({
 
 -- Fix for blink highlights the source is selected.
 -- See https://www.reddit.com/r/neovim/comments/1hmuwaz/help_debugging_a_highlight_that_doesnt_go_away_in/
-vim.keymap.set({ "i", "s" }, "<Esc>", "<Esc>:lua vim.snippet.stop()<CR>", { remap = true, silent = true })
+vim.keymap.set(
+	{ "i", "s" },
+	"<Esc>",
+	"<Esc>:lua vim.snippet.stop()<CR>",
+	{ remap = true, silent = true }
+)
 
 -- ========
 -- Spell
@@ -264,7 +324,8 @@ vim.o.spelloptions = "camel"
 vim.fn.mkdir(vim.fs.joinpath(vim.fn.stdpath("data"), "site"), "p")
 require("nvim.spellfile").config({ confirm = false })
 
-local insert_spell = vim.api.nvim_create_augroup("InsertSpell", { clear = true })
+local insert_spell =
+	vim.api.nvim_create_augroup("InsertSpell", { clear = true })
 
 vim.api.nvim_create_autocmd("User", {
 	group = insert_spell,
