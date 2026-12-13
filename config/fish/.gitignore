@@ -1,12 +1,1 @@
-fish_variables
-
-completions/*
-functions/*
-
-!completions/lf.fish
-
-!functions/fish_prompt.fish
-!functions/yazi_yy.fish
-!functions/__ssh_agent*.fish
-!functions/fish_remove_path.fish
-!functions/dotenv.fish
+/fish_variables
