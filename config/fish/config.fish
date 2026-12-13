@@ -1,7 +1,7 @@
 # Hide welcome message
 set fish_greeting
 
-fish_vi_key_bindings
+set -g fish_key_bindings fish_vi_key_bindings
 
 # Set some environment variables (-x stands for environment)
 set -x COLORTERM truecolor
