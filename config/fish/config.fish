@@ -23,6 +23,10 @@ if test -x "/opt/homebrew/bin/brew"
 	/opt/homebrew/bin/brew shellenv fish | source
 end
 
+if test -e "$HOME/.cargo/env.fish"
+	source "$HOME/.cargo/env.fish"
+end
+
 if test -d /opt/homebrew/opt/llvm
 	set -x LDFLAGS "-L/opt/homebrew/opt/llvm/lib $LDFLAGS"
 	set -x CPPFLAGS "-L/opt/homebrew/opt/llvm/include $CPPFLAGS"
@@ -47,10 +51,6 @@ alias zal='eza -a --color=auto --group-directories-first --icons=auto' # all fil
 alias zl='eza -l --color=auto --group-directories-first --icons=auto' # long format
 alias zt='eza -aT --color=auto --group-directories-first --icons=auto' # tree listing
 alias zd="eza -a | rg '^\.'" # show only dotfiles
-
-if test -e "$HOME/.cargo/env.fish"
-	source "$HOME/.cargo/env.fish"
-end
 
 alias rust-rdoc='python3 -m http.server 8000 --bind 127.0.0.1 --directory "$(rustc --print sysroot)/share/doc/rust/html"'
 
