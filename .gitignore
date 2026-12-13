@@ -51,8 +51,6 @@ Temporary Items
 # Other
 # =========================
 
-/config/agents/skills/.system/
-
 # Python
 *.pyc
 
