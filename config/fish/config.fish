@@ -27,6 +27,10 @@ if test -e "$HOME/.cargo/env.fish"
 	source "$HOME/.cargo/env.fish"
 end
 
+if test -d "$HOME/.docker/bin"; and not contains -- "$HOME/.docker/bin" $fish_user_paths
+	fish_add_path "$HOME/.docker/bin"
+end
+
 if test -d /opt/homebrew/opt/llvm
 	set -x LDFLAGS "-L/opt/homebrew/opt/llvm/lib $LDFLAGS"
 	set -x CPPFLAGS "-L/opt/homebrew/opt/llvm/include $CPPFLAGS"
@@ -136,10 +140,6 @@ function extract --description "Extract various archive formats"
 		echo "Don't know how to extract '$argv[1]'"
 		return 1
 	end
-end
-
-if test -d "$HOME/.docker/bin"; and not contains -- "$HOME/.docker/bin" $fish_user_paths
-	fish_add_path "$HOME/.docker/bin"
 end
 
 # https://github.com/3rd/image.nvim/tree/4007cddc4cfc1b5ddd49744a38362e7b0432b3a0?tab=readme-ov-file#installing-imagemagick
