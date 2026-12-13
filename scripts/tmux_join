@@ -7,7 +7,7 @@ if [[ $# -ne 1 || -z $1 ]]; then
 	exit 1
 fi
 
-directory=$(CDPATH= cd -- "$1" && printf '%s/' "$PWD")
+directory=$(CDPATH='' cd -- "$1" && printf '%s/' "$PWD")
 directory=${directory%/}
 selected_name=${directory##*/}
 parent=${directory%/*}
