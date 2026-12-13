@@ -1,6 +1,6 @@
 # vim: set ft=bash:
 
-[ -v "$PS1" ] || return
+[ -n "$PS1" ] || return
 
 export EDITOR='nvim'
 export COLORTERM='truecolor'
