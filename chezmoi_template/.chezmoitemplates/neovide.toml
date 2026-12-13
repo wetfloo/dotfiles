@@ -1,5 +1,9 @@
 fork = false
+{{ if eq . "darwin" -}}
 frame = "transparent"
+{{ else -}}
+frame = "full"
+{{ end -}}
 # grid = "420x240" # mutually exclusive with `size` and `maximized`
 # size = "1200x800" # mutually exclusive with `grid` and `maximized`
 idle = true
@@ -8,11 +12,14 @@ maximized = false
 mouse-cursor-icon = "arrow"
 # neovim-bin = "/usr/bin/nvim" # in reality found dynamically on $PATH if unset
 no-multigrid = false
-# opengl = false # macOS/Windows only
+{{ if or (eq . "darwin") (eq . "windows") -}}
+opengl = false # macOS/Windows only
+{{ end -}}
 # server = "/tmp/nvim.sock" # or "127.0.0.1:7777"
-# srgb = false # platform-specific: false (Linux/macOS) or true (Windows)
+srgb = {{ eq . "windows" }} # platform-specific: false (Linux/macOS) or true (Windows)
 startup-message-capture = false
 tabs = false
+{{ if eq . "darwin" -}}
 system-native-tabs = false # macOS only
 system-pinned-hotkey = "" # macOS only
 system-switcher-hotkey = "" # macOS only
@@ -28,12 +35,15 @@ system-show-all-tabs-hotkey = "" # macOS only
 system-tab-prev-hotkey = "" # macOS only
 system-tab-next-hotkey = "" # macOS only
 title-hidden = true
+{{ end -}}
 vsync = true
-# wayland-app-id = "neovide"
+{{ if eq . "windows" -}}
 wsl = false
+{{ else if eq . "linux" -}}
+# wayland-app-id = "neovide"
 # x11-wm-class = "neovide"
 # x11-wm-class-instance = "neovide"
-
+{{ end }}
 [font]
 normal = ["IoskeleyMonoTerm NF", "IoskeleyMonoTerm Nerd Font", "Iosevka Term", "Iosevka Fixed", "Iosevka", "monospace"]
 size = 18.0
