@@ -14,7 +14,7 @@ fi
 export PATH="$HOME/.local/bin:$PATH"
 
 [ -x sccache ] && { export RUSTC_WRAPPER=sccache; }
-[ -x zoxide ] && { eval $(zoxide init bash); }
+[ -x zoxide ] && { eval "$(zoxide init bash)"; }
 [ -x nvim ] && { export MANPAGER='nvim +Man -c 'set nospell''; }
 [ -d "$HOME/.docker/bin" ] && { export PATH="$HOME/.docker/bin:$PATH"; }
 
