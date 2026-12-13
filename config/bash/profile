@@ -1,5 +1,5 @@
 # vim: set ft=bash:
 
-[ -v "$PS1" ] || return
+[ -n "$PS1" ] || return
 
 [ -r "$HOME/.bashrc" ] && . "$HOME/.bashrc"
