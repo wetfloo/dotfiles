@@ -209,11 +209,8 @@ function fish_prompt
 		case 'Linux'
 			set os_logo ' '
 	end
-	echo "$os_logo $(whoami)@$(hostname)"
-
-	set_color $lucid_cwd_color
-	echo -sn $cwd
-	set_color normal
+	set -l identity "$(whoami)@$(string replace -r '\.local$' '' -- "$hostname") :: $os_logo"
+	set -l left "$(set_color $lucid_cwd_color)$cwd$(set_color normal)"
 
 	set -l bad_pipestatus '0'
 	for status_code in $last_pipestatus
@@ -226,11 +223,15 @@ function fish_prompt
 	if test $cwd != '~'; or test -n "$lucid_git_status_in_home_directory"
 		set -l git_state (__lucid_git_status)
 		if test $status -eq 0
-			echo -sn " @ $git_state"
+			set left "$left @ $git_state"
 		end
 	end
 
-	echo ''
+	set -l remaining (math $COLUMNS - (string length --visible -- "$left"))
+	if test $remaining -gt (string length --visible -- "$identity")
+		set left "$left$(string pad --width $remaining -- "$identity")"
+	end
+	printf '%s\n' "$left"
 	__lucid_vi_indicator
 
 	set -l prompt_symbol "$lucid_prompt_symbol"
