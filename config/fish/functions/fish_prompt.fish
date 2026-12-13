@@ -202,6 +202,15 @@ function fish_prompt
 		echo ''
 	end
 
+	set -l os_logo '?'
+	switch $(uname)
+		case 'Darwin'
+			set os_logo ' '
+		case 'Linux'
+			set os_logo ' '
+	end
+	echo "$os_logo $(whoami)@$(hostname)"
+
 	set_color $lucid_cwd_color
 	echo -sn $cwd
 	set_color normal
