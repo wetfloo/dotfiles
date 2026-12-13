@@ -204,7 +204,7 @@ function fish_prompt
 	end
 
 	set -l os_logo '?'
-	switch $(uname)
+	switch "$(uname)"
 		case 'Darwin'
 			set os_logo ' '
 		case 'Linux'
