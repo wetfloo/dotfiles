@@ -234,7 +234,7 @@ function fish_prompt
 	end
 
 	if test -z "$__prompt_identity"
-		set __prompt_identity "$(whoami)@$(string replace -r '\.local$' '' -- "$hostname")$(set_color -d) :: $(set_color normal)$(__prompt_get_os_logo_and_color)"
+		set __prompt_identity "$(whoami)@$(string replace -r '\.local$' '' -- "$hostname")$(set_color -d) :: $(set_color normal)$(__prompt_get_os_logo_and_color) "
 	end
 
 	set -l left "$(set_color $lucid_cwd_color)$cwd$(set_color normal)"
