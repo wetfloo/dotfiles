@@ -33,6 +33,33 @@ set -g __lucid_dirty ""
 # we don't need to worry about invalidating this cache
 set -g __prompt_identity
 
+function __prompt_get_os_logo_and_color
+	set -l os_color 'normal'
+	set -l os_logo '?'
+
+
+	if type -q fastfetch
+		switch "$(fastfetch --config none --logo none --structure OS | string replace -r '^OS: (.*)$' '$1')"
+			case 'macOS*'
+				set os_logo ''
+				set os_color '75BD31'
+			case 'Ubuntu*'
+				set os_logo '󰕈'
+				set os_color 'E95420'
+		end
+	else
+		switch "$(uname)"
+			case 'Darwin'
+				set os_logo ''
+				set os_color '75BD31'
+			case 'Linux'
+				set os_logo ''
+		end
+	end
+
+	printf '%s' "$(set_color $os_color)$os_logo$(set_color normal)"
+end
+
 # Increment a counter each time a prompt is about to be displayed.
 # Enables us to distingish between redraw requests and new prompts.
 function __lucid_increment_cmd_id --on-event fish_prompt
@@ -196,33 +223,6 @@ end
 
 # Suppress default mode prompt
 function fish_mode_prompt
-end
-
-function __prompt_get_os_logo_and_color
-	set -l os_color 'normal'
-	set -l os_logo '?'
-
-
-	if type -q fastfetch
-		switch "$(fastfetch --config none --logo none --structure OS | string replace -r '^OS: (.*)$' '$1')"
-			case 'macOS*'
-				set os_logo ''
-				set os_color '75BD31'
-			case 'Ubuntu*'
-				set os_logo '󰕈'
-				set os_color 'E95420'
-		end
-	else
-		switch "$(uname)"
-			case 'Darwin'
-				set os_logo ''
-				set os_color '75BD31'
-			case 'Linux'
-				set os_logo ''
-		end
-	end
-
-	printf '%s' "$(set_color $os_color)$os_logo$(set_color normal)"
 end
 
 function fish_prompt
