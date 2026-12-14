@@ -29,6 +29,10 @@ set -g __lucid_git_state_cmd_id -1
 set -g __lucid_git_static ""
 set -g __lucid_dirty ""
 
+# Since the user, and especially the OS don't change,
+# we don't need to worry about invalidating this cache
+set -g __prompt_identity
+
 # Increment a counter each time a prompt is about to be displayed.
 # Enables us to distingish between redraw requests and new prompts.
 function __lucid_increment_cmd_id --on-event fish_prompt
@@ -203,14 +207,19 @@ function fish_prompt
 		echo ''
 	end
 
-	set -l os_logo '?'
-	switch "$(uname)"
-		case 'Darwin'
-			set os_logo ' '
-		case 'Linux'
-			set os_logo ' '
+	if test -z "$__prompt_identity"
+		set -l os_logo '?'
+
+		switch "$(uname)"
+			case 'Darwin'
+				set os_logo ' '
+			case 'Linux'
+				set os_logo ' '
+		end
+
+		set __prompt_identity "$(whoami)@$(string replace -r '\.local$' '' -- "$hostname") :: $os_logo"
 	end
-	set -l identity "$(whoami)@$(string replace -r '\.local$' '' -- "$hostname") :: $os_logo"
+
 	set -l left "$(set_color $lucid_cwd_color)$cwd$(set_color normal)"
 
 	set -l bad_pipestatus '0'
@@ -229,8 +238,8 @@ function fish_prompt
 	end
 
 	set -l remaining (math $COLUMNS - (string length --visible -- "$left"))
-	if test $remaining -gt (string length --visible -- "$identity")
-		set left "$left$(string pad --width $remaining -- "$identity")"
+	if test $remaining -gt (string length --visible -- "$__prompt_identity")
+		set left "$left$(string pad --width $remaining -- "$__prompt_identity")"
 	end
 	printf '%s\n' "$left"
 	__lucid_vi_indicator
