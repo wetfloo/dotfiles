@@ -212,7 +212,7 @@ function fish_prompt
 
 		switch "$(uname)"
 			case 'Darwin'
-				set os_logo ' '
+				set os_logo \e'[32m'' '\e'[0m'
 			case 'Linux'
 				set os_logo ' '
 		end
