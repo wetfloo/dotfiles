@@ -12,6 +12,7 @@ adjust-cursor-height = 10%
 theme = light:"Builtin Light",dark:"Paul Millr"
 
 font-family = "IoskeleyMonoTerm Nerd Font"
+font-feature="-calt,-dlig,zero"
 font-thicken = true
 
 cursor-style-blink = false
