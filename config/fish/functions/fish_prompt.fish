@@ -203,7 +203,6 @@ function __prompt_get_os_logo_and_color
 	set -l os_logo '?'
 
 	set -l os_name $(fastfetch --config none --logo none --structure OS | string replace -r '^OS: (.*)$' '$1')
-	echo $os_name
 
 	if type -q fastfetch
 		switch "$os_name"
