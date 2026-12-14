@@ -208,14 +208,16 @@ function __prompt_get_os_logo_and_color
 		switch "$os_name"
 			case 'macOS*'
 				set os_logo ''
+				set os_color '75BD31'
 			case 'Ubuntu*'
 				set os_logo '󰕈'
-				set os_color 'E95420 red'
+				set os_color 'E95420'
 		end
 	else
 		switch "$(uname)"
 			case 'Darwin'
 				set os_logo ''
+				set os_color '75BD31'
 			case 'Linux'
 				set os_logo ''
 		end
