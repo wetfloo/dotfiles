@@ -217,7 +217,7 @@ function fish_prompt
 				set os_logo \e'[33m'' '\e'[0m'
 		end
 
-		set __prompt_identity "$(whoami)@$(string replace -r '\.local$' '' -- "$hostname") :: $os_logo"
+		set __prompt_identity "$(whoami)@$(string replace -r '\.local$' '' -- "$hostname") "\e'[2m''::'\e'[0m'" $os_logo"
 	end
 
 	set -l left "$(set_color $lucid_cwd_color)$cwd$(set_color normal)"
