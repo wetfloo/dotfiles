@@ -50,11 +50,13 @@ end
 
 set -x BAT_PAGER "less -S -R"
 
-alias zall='eza -al --color=auto --group-directories-first --icons=auto' # all files and dirs, long format
-alias zal='eza -a --color=auto --group-directories-first --icons=auto' # all files and dirs
-alias zl='eza -l --color=auto --group-directories-first --icons=auto' # long format
-alias zt='eza -aT --color=auto --group-directories-first --icons=auto' # tree listing
-alias zd="eza -a | rg '^\.'" # show only dotfiles
+if type -q eza
+	alias zall='eza -al --color=auto --group-directories-first --icons=auto' # all files and dirs, long format
+	alias zal='eza -a --color=auto --group-directories-first --icons=auto' # all files and dirs
+	alias zl='eza -l --color=auto --group-directories-first --icons=auto' # long format
+	alias zt='eza -aT --color=auto --group-directories-first --icons=auto' # tree listing
+	alias zd="eza -a | rg '^\.'" # show only dotfiles
+end
 
 alias rust-rdoc='python3 -m http.server 8000 --bind 127.0.0.1 --directory "$(rustc --print sysroot)/share/doc/rust/html"'
 
