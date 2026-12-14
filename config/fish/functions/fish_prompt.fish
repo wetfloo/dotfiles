@@ -221,6 +221,8 @@ function __prompt_get_os_logo_and_color
 				set os_logo ''
 		end
 	end
+
+	printf '%s' "$(set_color $os_color)$os_logo$(set_color normal)"
 end
 
 function fish_prompt
@@ -233,16 +235,7 @@ function fish_prompt
 	end
 
 	if test -z "$__prompt_identity"
-		set -l os_logo \e'[1m''? '\e'[0m'
-
-		switch "$(uname)"
-			case 'Darwin'
-				set os_logo ' '
-			case 'Linux'
-				set os_logo ' '
-		end
-
-		set __prompt_identity "$(whoami)@$(string replace -r '\.local$' '' -- "$hostname") "\e'[2m''::'\e'[0m'" $os_logo"
+		set __prompt_identity "$(whoami)@$(string replace -r '\.local$' '' -- "$hostname")$(set_color -d) :: $(set_color normal)$(__prompt_get_os_logo_and_color)"
 	end
 
 	set -l left "$(set_color $lucid_cwd_color)$cwd$(set_color normal)"
