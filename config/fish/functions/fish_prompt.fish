@@ -178,7 +178,7 @@ function __lucid_vi_indicator
 			set_color normal
 			echo -n "[I] "
 		case "default"
-			set_color purple
+			set_color green
 			echo -n "[N] "
 		case "visual"
 			set_color yellow
