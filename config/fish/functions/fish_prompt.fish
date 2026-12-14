@@ -214,7 +214,7 @@ function fish_prompt
 			case 'Darwin'
 				set os_logo \e'[32m'' '\e'[0m'
 			case 'Linux'
-				set os_logo ' '
+				set os_logo \e'[33m'' '\e'[0m'
 		end
 
 		set __prompt_identity "$(whoami)@$(string replace -r '\.local$' '' -- "$hostname") :: $os_logo"
