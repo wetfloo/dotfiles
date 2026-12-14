@@ -14,9 +14,9 @@ fi
 export PATH="$HOME/.local/bin:$PATH"
 [ -d "$HOME/.docker/bin" ] && { export PATH="$HOME/.docker/bin:$PATH"; }
 
-[ -x sccache ] && { export RUSTC_WRAPPER=sccache; }
-[ -x zoxide ] && { eval "$(zoxide init bash)"; }
-[ -x nvim ] && { export MANPAGER=$'nvim +Man -c \'set nospell\''; }
+command -v 'sccache' >/dev/null && { export RUSTC_WRAPPER=sccache; }
+command -v 'zoxide' >/dev/null && { eval "$(zoxide init bash)"; }
+command -v 'nvim' >/dev/null && { export MANPAGER=$'nvim +Man -c \'set nospell\''; }
 
 export BAT_PAGER='less -S -R'
 
