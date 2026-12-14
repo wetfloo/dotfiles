@@ -208,7 +208,7 @@ function fish_prompt
 	end
 
 	if test -z "$__prompt_identity"
-		set -l os_logo '?'
+		set -l os_logo \e'[1m''? '\e'[0m'
 
 		switch "$(uname)"
 			case 'Darwin'
