@@ -202,10 +202,9 @@ function __prompt_get_os_logo_and_color
 	set -l os_color 'normal'
 	set -l os_logo '?'
 
-	set -l os_name $(fastfetch --config none --logo none --structure OS | string replace -r '^OS: (.*)$' '$1')
 
 	if type -q fastfetch
-		switch "$os_name"
+		switch "$(fastfetch --config none --logo none --structure OS | string replace -r '^OS: (.*)$' '$1')"
 			case 'macOS*'
 				set os_logo ''
 				set os_color '75BD31'
