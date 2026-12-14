@@ -53,6 +53,10 @@ normal = [
 ]
 size = 18.0
 
+[font.features]
+"IoskeleyMonoTerm NF" = ["-calt", "-dlig", "zero"]
+"IoskeleyMonoTerm Nerd Font" = ["-calt", "-dlig", "zero"]
+
 [box-drawing]
 # "font-glyph", "native" or "selected-native"
 mode = "font-glyph"
