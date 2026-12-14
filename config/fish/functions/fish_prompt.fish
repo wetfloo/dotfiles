@@ -53,6 +53,12 @@ function __prompt_get_os_logo_and_color
 			case 'Ubuntu*'
 				set os_logo '󰕈'
 				set os_color 'E95420'
+			case 'Arch Linux*'
+				set os_logo ''
+				set os_color '2CBFFF'
+			case 'Debian*'
+				set os_logo ''
+				set os_color 'A80030'
 		end
 	end
 
