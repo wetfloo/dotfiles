@@ -205,19 +205,21 @@ function __prompt_get_os_logo_and_color
 	set -l os_name $(fastfetch --config none --logo none --structure OS | string replace -r '^OS: (.*)$' '$1')
 	echo $os_name
 
-	switch "$(uname)"
-		case 'Darwin'
-			set os_logo ''
-		case 'Linux'
-			set os_logo ''
-	end
-
-	switch "$os_color"
-		case 'macOS*'
-			set os_logo ''
-		case 'Ubuntu*'
-			set os_logo '󰕈'
-			set os_color 'E95420 red'
+	if type -q fastfetch
+		switch "$os_name"
+			case 'macOS*'
+				set os_logo ''
+			case 'Ubuntu*'
+				set os_logo '󰕈'
+				set os_color 'E95420 red'
+		end
+	else
+		switch "$(uname)"
+			case 'Darwin'
+				set os_logo ''
+			case 'Linux'
+				set os_logo ''
+		end
 	end
 end
 
