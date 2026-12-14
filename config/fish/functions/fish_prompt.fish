@@ -212,9 +212,9 @@ function fish_prompt
 
 		switch "$(uname)"
 			case 'Darwin'
-				set os_logo ' '
+				set os_logo ' '
 			case 'Linux'
-				set os_logo ' '
+				set os_logo ' '
 		end
 
 		set __prompt_identity "$(whoami)@$(string replace -r '\.local$' '' -- "$hostname") "\e'[2m''::'\e'[0m'" $os_logo"
