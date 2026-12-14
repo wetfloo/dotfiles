@@ -77,15 +77,18 @@ alias deq='xattr -d com.apple.quarantine'
 alias tarcomp='tar -v -c -a -f'
 alias tardecomp='tar -x -f'
 
-alias decaf='killall -9 caffeinate'
-function caf
-	killall -q -9 caffeinate
-	if test (count $argv) -eq 0
-		caf -ism
-	else
-		nohup > /dev/null -- caffeinate $argv &
+if type -q caffeinate
+	alias decaf='killall -9 caffeinate'
+
+	function caf
+		killall -q -9 caffeinate
+		if test (count $argv) -eq 0
+			caf -ism
+		else
+			nohup > /dev/null -- caffeinate $argv &
+		end
+		return 0
 	end
-	return 0
 end
 
 # fallback for when we're not in tmux
