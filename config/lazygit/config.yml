@@ -1,2 +1,9 @@
+gui:
+  nerdFontsVersion: "3"
+  scrollPastBottom: true
+  tabWidth: 4
+update:
+  method: never
+  days: 0
 git:
   overrideGpg: true
