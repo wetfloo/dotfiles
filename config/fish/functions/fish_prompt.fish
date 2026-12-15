@@ -224,10 +224,6 @@ function __lucid_vi_indicator
 	end
 end
 
-# Suppress default mode prompt
-function fish_mode_prompt
-end
-
 function fish_prompt
 	set -l last_pipestatus $pipestatus
 	set -l cwd $(prompt_pwd)
