@@ -252,8 +252,7 @@ function fish_prompt
 	set -l last_pipestatus $pipestatus
 	set -l cwd $(prompt_pwd)
 
-	set -q __lucid_first_prompt_id; or set -g __lucid_first_prompt_id $__lucid_cmd_id
-	if test $__lucid_cmd_id -ne $__lucid_first_prompt_id; and test -z "$lucid_skip_newline"
+	if test -z "$lucid_skip_newline"
 		echo ''
 	end
 
