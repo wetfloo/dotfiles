@@ -35,5 +35,7 @@ macos-titlebar-style = tabs
 macos-titlebar-proxy-icon = hidden
 macos-auto-secure-input = true
 macos-secure-input-indication = true
+macos-dock-drop-behavior = new-window
+macos-icon = xray
 
 auto-update = off
