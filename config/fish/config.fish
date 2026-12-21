@@ -91,14 +91,6 @@ if type -q caffeinate
 	end
 end
 
-# fallback for when we're not in tmux
-if not set -q $TMUX
-	for mode in $(bind --list-modes);
-		bind \ef --mode $mode 'set -x SHELL $(which fish); tmux_sessionizer';
-		bind \es --mode $mode 'set -x SHELL $(which fish); tmux_join /'
-	end
-end
-
 if type -q fzf
 	fzf --fish | source
 end
