@@ -5,14 +5,17 @@ set -euo pipefail
 arch="$(uname -m)"
 arch=${arch/aarch64/arm64}
 tarball_name="nvim-linux-$arch.tar.gz"
+
 tarball_dir="$(mktemp -d)"
+trap 'rm -rf -- "$tarball_dir"' EXIT
+
 tarball_path="$tarball_dir/$tarball_name"
 
 curl -fLO "https://github.com/neovim/neovim/releases/latest/download/$tarball_name" --output-dir "$tarball_dir"
 
 mkdir -p "$HOME/.local/opt" "$HOME/.local/bin"
 tar -xzf "$tarball_path" -C "$HOME/.local/opt"
-ln -s "$HOME/.local/opt/nvim-linux-$arch/bin/nvim" "$HOME/.local/bin/nvim"
+ln -fns "$HOME/.local/opt/nvim-linux-$arch/bin/nvim" "$HOME/.local/bin/nvim"
 export PATH="$HOME/.local/bin:$PATH"
 
 nvim --version
