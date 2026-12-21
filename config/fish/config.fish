@@ -27,9 +27,7 @@ if test -e "$HOME/.cargo/env.fish"
 	source "$HOME/.cargo/env.fish"
 end
 
-if test -d "$HOME/.docker/bin"; and not contains -- "$HOME/.docker/bin" $fish_user_paths
-	fish_add_path "$HOME/.docker/bin"
-end
+fish_add_path "$HOME/.docker/bin" &> /dev/null || :
 
 if test -d /opt/homebrew/opt/llvm
 	set -x LDFLAGS "-L/opt/homebrew/opt/llvm/lib $LDFLAGS"
