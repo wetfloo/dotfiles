@@ -27,7 +27,7 @@ if test -e "$HOME/.cargo/env.fish"
 	source "$HOME/.cargo/env.fish"
 end
 
-fish_add_path \
+fish_add_path --move \
 	"$HOME/.local/bin" \
 	"$HOME/.bin" \
 	"$HOME/go/bin" \
