@@ -27,6 +27,14 @@ mkdir -p "$HOME/Projects"
 chezmoi init wetfloo/dotfiles --ssh --apply --git-lfs --source "$HOME/Projects/dotfiles"
 ```
 
+Or, if you don't have `chezmoi` installed and want to one-shot it:
+
+```sh
+git lfs install
+mkdir -p "$HOME/Projects"
+sh -c "$(curl -fsLS https://get.chezmoi.io/lb)" -- init wetfloo/dotfiles --ssh --apply --git-lfs --source "$HOME/Projects/dotfiles"
+```
+
 ## Usage
 
 Edit the existing configuration directories
