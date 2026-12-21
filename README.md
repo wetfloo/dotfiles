@@ -23,10 +23,8 @@ before applying dotfiles so chezmoi can create symlinks such as `~/AppData/Local
 
 ```sh
 git lfs install
-chezmoi init --git-lfs git@github.com:wetfloo/dotfiles.git
-chezmoi diff
-chezmoi apply
-chezmoi verify
+mkdir -p "$HOME/Projects"
+chezmoi init wetfloo/dotfiles --ssh --apply --git-lfs --source "$HOME/Projects/dotfiles"
 ```
 
 ## Usage
