@@ -27,10 +27,11 @@ if test -e "$HOME/.cargo/env.fish"
 	source "$HOME/.cargo/env.fish"
 end
 
-fish_add_path "$HOME/.docker/bin" &> /dev/null || :
-fish_add_path "$HOME/go/bin" &> /dev/null || :
-fish_add_path "$HOME/.bin" &> /dev/null || :
-fish_add_path "$HOME/.local/bin" &> /dev/null || :
+fish_add_path \
+	"$HOME/.local/bin" \
+	"$HOME/.bin" \
+	"$HOME/go/bin" \
+	"$HOME/.docker/bin"
 
 if test -d /opt/homebrew/opt/llvm
 	set -x LDFLAGS "-L/opt/homebrew/opt/llvm/lib $LDFLAGS"
