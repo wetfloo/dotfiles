@@ -11,21 +11,18 @@ end
 refreshEdges()
 local watcher = hs.screen.watcher.new(refreshEdges):start()
 
-local tap = hs.eventtap.new(
-	{ hs.eventtap.event.types.mouseMoved },
-	function(event)
-		local p = event:location()
-		for _, edge in ipairs(edges) do
-			local dy = p.y - edge.top
-			if dy >= 0 and dy < 4 and p.x >= edge.left and p.x < edge.right then
-				p.y = edge.top + 4
-				event:location(p)
-				break
-			end
+local event = hs.eventtap.event
+local tap = hs.eventtap.new({ event.types.mouseMoved }, function(move)
+	local p = move:location()
+	for _, edge in ipairs(edges) do
+		local y = p.y - edge.top
+		if y >= 0 and y < 4 and p.x >= edge.left and p.x < edge.right then
+			-- Let the cursor move down if blocking starts inside the strip.
+			return move:getProperty(event.properties.mouseEventDeltaY) <= 0
 		end
-		return false
 	end
-)
+	return false
+end)
 tap:start()
 
 hs.urlevent.bind("toggle-menubar", function()
@@ -35,7 +32,7 @@ hs.urlevent.bind("toggle-menubar", function()
 		tap:start()
 	end
 	hs.alert.show(
-		tap:isEnabled() and "Menu hover blocked" or "Menu hover allowed"
+		tap:isEnabled() and "Menu hover guard on" or "Menu hover guard off"
 	)
 end)
 
