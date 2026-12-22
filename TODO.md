@@ -4,5 +4,5 @@ Move into [separate templates](./chezmoi_template/.chezmoitemplates):
 - [x] `hyfetch`
 - [x] `nvim`
 - [x] `rumdl`
-- [ ] `typst`
+- [x] `typst`
 - [ ] `yazi`
