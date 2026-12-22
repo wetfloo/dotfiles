@@ -44,7 +44,7 @@ function __prompt_get_os_logo_and_color
 			set os_logo ''
 	end
 
-	if type -q fastfetch
+	if command -v fastfetch >/dev/null
 		switch "$(fastfetch --config none --logo none --structure OS | string replace -r '^OS: (.*)$' '$1')"
 			case 'macOS*'
 				set os_logo ''
