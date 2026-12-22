@@ -20,12 +20,14 @@ if (( $+commands[eza] )); then
 	alias zd="eza -a | rg '^\.'" # show only dotfiles
 fi
 
+# keep-sorted start
 export BINSTALL_DISABLE_TELEMETRY=true
-export HOMEBREW_NO_ANALYTICS=1
-export DOTNET_CLI_TELEMETRY_OPTOUT=1
-export POWERSHELL_TELEMETRY_OPTOUT=1
 export CAVEMAN_TELEMETRY=0
-export DO_NOT_TRACK=1
-export YARN_ENABLE_TELEMETRY=0
-export DISABLE_TELEMETRY=1
 export DISABLE_ERROR_REPORTING=1
+export DISABLE_TELEMETRY=1
+export DOTNET_CLI_TELEMETRY_OPTOUT=1
+export DO_NOT_TRACK=1
+export HOMEBREW_NO_ANALYTICS=1
+export POWERSHELL_TELEMETRY_OPTOUT=1
+export YARN_ENABLE_TELEMETRY=0
+# keep-sorted end
