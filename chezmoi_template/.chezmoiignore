@@ -1,7 +1,7 @@
 # shortcut: Windows mappings use default home folders, adjust them for redirected AppData or Documents.
 {{ if ne .chezmoi.os "windows" }}
 # keep-sorted start
-/*.ps1
+*.ps1
 AppData
 Documents
 # keep-sorted end
@@ -27,6 +27,7 @@ Library
 
 {{ if eq .chezmoi.os "windows" }}
 #keep-sorted start
+*.sh
 .cargo
 .config/bat
 .config/btop
@@ -40,6 +41,5 @@ Library
 .config/tmux
 .config/topgrade.toml
 .config/yazi
-/*.sh
 #keep-sorted end
 {{ end }}
