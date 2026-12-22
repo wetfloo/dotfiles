@@ -12,6 +12,7 @@ Documents
 .config/aerospace
 .config/karabiner
 .config/linearmouse
+.config/sketchybar
 Library
 #keep-sorted end
 {{ end }}
