@@ -8,6 +8,7 @@ path=("$HOME/.local/bin" $path)
 
 (( $+commands[sccache] )) && export RUSTC_WRAPPER=sccache
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
+(( $+commands[fzf] )) && eval "$(fzf --zsh)"
 (( $+commands[nvim] )) && export MANPAGER="nvim +Man! -c 'set nospell'"
 
 export BAT_PAGER='less -S -R'
@@ -19,8 +20,6 @@ if (( $+commands[eza] )); then
 	alias zt='eza -aT --color=auto --group-directories-first --icons=auto' # tree listing
 	alias zd="eza -a | rg '^\.'" # show only dotfiles
 fi
-
-(( $+commands[fzf] )) && eval "$(fzf --zsh)"
 
 # keep-sorted start
 export BINSTALL_DISABLE_TELEMETRY=true
