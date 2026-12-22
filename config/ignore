@@ -16,3 +16,4 @@
 !.chezmoiignore
 !.bash_profile
 !.bashrc
+!.rumdl.toml
