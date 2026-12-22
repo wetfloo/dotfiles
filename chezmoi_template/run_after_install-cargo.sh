@@ -23,3 +23,8 @@ if ! cargo-binstall -V >/dev/null 2>&1; then
 	bash "$installer"
 	cargo-binstall -V
 fi
+
+if ! sccache --version >/dev/null 2>&1; then
+	cargo-binstall --no-confirm --disable-strategies compile --force sccache
+	sccache --version
+fi
