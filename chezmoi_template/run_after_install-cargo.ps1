@@ -15,8 +15,9 @@ function Test-CargoTool($Name, $Argument) {
 
 $hasCargo = Test-CargoTool 'cargo.exe' '--version'
 $hasBinstall = Test-CargoTool 'cargo-binstall.exe' '-V'
+$hasCargoUpdate = Test-CargoTool 'cargo-install-update.exe' '--version'
 $hasSccache = Test-CargoTool 'sccache.exe' '--version'
-if ($hasCargo -and $hasBinstall -and $hasSccache) { return }
+if ($hasCargo -and $hasBinstall -and $hasCargoUpdate -and $hasSccache) { return }
 
 $workDir = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid()))
 try {
@@ -49,6 +50,13 @@ try {
 		& $installer
 		cargo-binstall.exe -V
 		if ($LASTEXITCODE -ne 0) { throw 'cargo-binstall failed after installation' }
+	}
+
+	if (-not $hasCargoUpdate) {
+		cargo-binstall.exe --no-confirm --disable-strategies compile --force cargo-update
+		if ($LASTEXITCODE -ne 0) { throw "cargo-update install failed with exit code $LASTEXITCODE" }
+		cargo-install-update.exe --version
+		if ($LASTEXITCODE -ne 0) { throw 'cargo-update failed after installation' }
 	}
 
 	if (-not $hasSccache) {
