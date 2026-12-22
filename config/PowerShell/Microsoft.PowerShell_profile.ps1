@@ -2,6 +2,9 @@ $env:EDITOR = 'nvim'
 
 # keep-sorted start
 $env:BINSTALL_DISABLE_TELEMETRY = 'true'
+$env:CAVEMAN_TELEMETRY = '0'
+$env:DISABLE_ERROR_REPORTING = '1'
+$env:DISABLE_TELEMETRY = '1'
 $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 $env:DO_NOT_TRACK = '1'
 $env:HOMEBREW_NO_ANALYTICS = '1'
