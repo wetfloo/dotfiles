@@ -1,6 +1,6 @@
 Move into [separate templates](./chezmoi_template/.chezmoitemplates):
 
-- [ ] `bat`
+- [x] `bat`
 - [ ] `hyfetch`
 - [ ] `nvim`
 - [ ] `rumdl`
