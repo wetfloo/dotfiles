@@ -20,6 +20,8 @@ if (( $+commands[eza] )); then
 	alias zd="eza -a | rg '^\.'" # show only dotfiles
 fi
 
+(( $+commands[fzf] )) && eval "$(fzf --zsh)"
+
 # keep-sorted start
 export BINSTALL_DISABLE_TELEMETRY=true
 export CAVEMAN_TELEMETRY=0
