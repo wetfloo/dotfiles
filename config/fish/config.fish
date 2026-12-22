@@ -3,9 +3,9 @@ set fish_greeting
 
 fish_vi_key_bindings
 
-set -x COLORTERM truecolor
-set -x EDITOR nvim
-set -x VISUAL "$EDITOR"
+set -gx COLORTERM truecolor
+set -gx EDITOR nvim
+set -gx VISUAL "$EDITOR"
 
 set -g fish_prompt_pwd_full_dirs 2
 set -g fish_prompt_pwd_dir_length 3
@@ -35,12 +35,12 @@ fish_add_path --move \
 	"$HOME/.docker/bin"
 
 if test -d /opt/homebrew/opt/llvm
-	set -x LDFLAGS "-L/opt/homebrew/opt/llvm/lib $LDFLAGS"
-	set -x CPPFLAGS "-L/opt/homebrew/opt/llvm/include $CPPFLAGS"
+	set -gx LDFLAGS "-L/opt/homebrew/opt/llvm/lib $LDFLAGS"
+	set -gx CPPFLAGS "-L/opt/homebrew/opt/llvm/include $CPPFLAGS"
 end
 
 if type -q sccache
-	set -x RUSTC_WRAPPER sccache
+	set -gx RUSTC_WRAPPER sccache
 end
 
 if type -q zoxide
@@ -48,10 +48,10 @@ if type -q zoxide
 end
 
 if type -q nvim
-	set -x MANPAGER "nvim +Man! -c 'set nospell'"
+	set -gx MANPAGER "nvim +Man! -c 'set nospell'"
 end
 
-set -x BAT_PAGER "less -S -R"
+set -gx BAT_PAGER "less -S -R"
 
 if type -q eza
 	alias zall='eza -al --color=auto --group-directories-first --icons=auto' # all files and dirs, long format
@@ -142,17 +142,17 @@ function extract --description "Extract various archive formats"
 	end
 end
 
-set -x BINSTALL_DISABLE_TELEMETRY true
-set -x HOMEBREW_NO_ANALYTICS 1
-set -x DOTNET_CLI_TELEMETRY_OPTOUT 1
-set -x POWERSHELL_TELEMETRY_OPTOUT 1
-set -x CAVEMAN_TELEMETRY 0
-set -x DO_NOT_TRACK 1
-set -x YARN_ENABLE_TELEMETRY 0
-set -x DISABLE_TELEMETRY 1
-set -x DISABLE_ERROR_REPORTING 1
+set -gx BINSTALL_DISABLE_TELEMETRY true
+set -gx HOMEBREW_NO_ANALYTICS 1
+set -gx DOTNET_CLI_TELEMETRY_OPTOUT 1
+set -gx POWERSHELL_TELEMETRY_OPTOUT 1
+set -gx CAVEMAN_TELEMETRY 0
+set -gx DO_NOT_TRACK 1
+set -gx YARN_ENABLE_TELEMETRY 0
+set -gx DISABLE_TELEMETRY 1
+set -gx DISABLE_ERROR_REPORTING 1
 
 # https://github.com/3rd/image.nvim/tree/4007cddc4cfc1b5ddd49744a38362e7b0432b3a0?tab=readme-ov-file#installing-imagemagick
 #if type -q magick and type -q brew and [ "$(which magick)" = "$(brew --prefix)/bin/magick)" ]
-#    set -x DYLD_LIBRARY_PATH "$(brew --prefix)/lib $DYLD_LIBRARY_PATH"
+#    set -gx DYLD_LIBRARY_PATH "$(brew --prefix)/lib $DYLD_LIBRARY_PATH"
 #end
