@@ -7,7 +7,8 @@ $env:POWERSHELL_TELEMETRY_OPTOUT = '1'
 $env:YARN_ENABLE_TELEMETRY = '0'
 $env:BINSTALL_DISABLE_TELEMETRY = 'true'
 
-# PowerShell checks the opt-out before loading the profile, so persist it for future sessions.
+# PowerShell checks the opt-out before loading the profile,
+# so persist it for future sessions using Windows environment variables.
 if ($IsWindows -and [Environment]::GetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', 'User') -ne '1') {
 	[Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '1', 'User')
 }
