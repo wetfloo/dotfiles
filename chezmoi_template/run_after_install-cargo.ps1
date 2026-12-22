@@ -15,7 +15,8 @@ function Test-CargoTool($Name, $Argument) {
 
 $hasCargo = Test-CargoTool 'cargo.exe' '--version'
 $hasBinstall = Test-CargoTool 'cargo-binstall.exe' '-V'
-if ($hasCargo -and $hasBinstall) { return }
+$hasSccache = Test-CargoTool 'sccache.exe' '--version'
+if ($hasCargo -and $hasBinstall -and $hasSccache) { return }
 
 $workDir = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid()))
 try {
@@ -48,6 +49,13 @@ try {
 		& $installer
 		cargo-binstall.exe -V
 		if ($LASTEXITCODE -ne 0) { throw 'cargo-binstall failed after installation' }
+	}
+
+	if (-not $hasSccache) {
+		cargo-binstall.exe --no-confirm --disable-strategies compile --force sccache
+		if ($LASTEXITCODE -ne 0) { throw "sccache install failed with exit code $LASTEXITCODE" }
+		sccache.exe --version
+		if ($LASTEXITCODE -ne 0) { throw 'sccache failed after installation' }
 	}
 } finally {
 	Remove-Item -LiteralPath $workDir -Recurse -Force
