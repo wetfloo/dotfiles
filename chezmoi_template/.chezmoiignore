@@ -13,6 +13,7 @@ Documents
 .config/karabiner
 .config/linearmouse
 .config/sketchybar
+.hammerspoon
 Library
 #keep-sorted end
 {{ end }}
