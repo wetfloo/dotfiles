@@ -1,4 +1,5 @@
 local edges = {}
+local barHeight = 32 -- Match height in sketchybarrc.
 
 local function refreshEdges()
 	edges = {}
@@ -11,23 +12,54 @@ end
 refreshEdges()
 local watcher = hs.screen.watcher.new(refreshEdges):start()
 
-local event = hs.eventtap.event
-local tap = hs.eventtap.new({ event.types.mouseMoved }, function(move)
-	local p = move:location()
+local function inStrip(p, height)
 	for _, edge in ipairs(edges) do
 		local y = p.y - edge.top
-		if y >= 0 and y < 4 and p.x >= edge.left and p.x < edge.right then
-			-- Let the cursor move down if blocking starts inside the strip.
-			return move:getProperty(event.properties.mouseEventDeltaY) <= 0
+		if y >= 0 and y < height and p.x >= edge.left and p.x < edge.right then
+			return true
 		end
 	end
 	return false
-end)
+end
+
+local event = hs.eventtap.event
+local types = event.types
+local pressedBar
+
+local function handleMouse(input)
+	local kind = input:getType()
+	if kind == types.mouseMoved then
+		-- Let the cursor move down if blocking starts inside the strip.
+		return inStrip(input:location(), 4)
+			and input:getProperty(event.properties.mouseEventDeltaY) <= 0
+	end
+
+	-- Route both halves of a bar click to SketchyBar instead of MenuBarAgent.
+	if kind == types.leftMouseDown then
+		pressedBar = inStrip(input:location(), barHeight)
+			and hs.application.find("sketchybar", true)
+	end
+	if not pressedBar then
+		return false
+	end
+	input:post(pressedBar)
+	if kind == types.leftMouseUp then
+		pressedBar = nil
+	end
+	return true
+end
+
+local tap = hs.eventtap.new({
+	types.mouseMoved,
+	types.leftMouseDown,
+	types.leftMouseUp,
+}, handleMouse)
 tap:start()
 
 hs.urlevent.bind("toggle-menubar", function()
 	if tap:isEnabled() then
 		tap:stop()
+		pressedBar = nil
 	else
 		tap:start()
 	end
