@@ -1,6 +1,4 @@
 # vim: set ft=conf:
-config-file = ?config_local
-
 keybind = super+e=toggle_secure_input
 
 adjust-cell-height = 0%
