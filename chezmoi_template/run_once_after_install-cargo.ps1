@@ -1,0 +1,47 @@
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+
+$cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $HOME '.cargo' }
+$env:PATH = (Join-Path $cargoHome 'bin') + [IO.Path]::PathSeparator + $env:PATH
+
+$hasCargo = Get-Command cargo.exe -ErrorAction SilentlyContinue
+if ($hasCargo) {
+	cargo.exe --version > $null
+	$hasCargo = $LASTEXITCODE -eq 0
+}
+$hasBinstall = Get-Command cargo-binstall.exe -ErrorAction SilentlyContinue
+if ($hasCargo -and $hasBinstall) { return }
+
+$workDir = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid()))
+try {
+	if (-not $hasCargo) {
+		if (Get-Command rustup.exe -ErrorAction SilentlyContinue) {
+			rustup.exe toolchain install stable --profile minimal
+		} else {
+			$machine = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
+			$arch = switch ($machine) {
+				'AMD64' { 'x86_64' }
+				'ARM64' { 'aarch64' }
+				default { throw "Unsupported Windows architecture: $machine" }
+			}
+			$installer = Join-Path $workDir 'rustup-init.exe'
+			$url = "https://static.rust-lang.org/rustup/dist/$arch-pc-windows-msvc/rustup-init.exe"
+			Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $installer
+			& $installer -y --profile minimal
+		}
+		if ($LASTEXITCODE -ne 0) { throw "Rustup failed with exit code $LASTEXITCODE" }
+		cargo.exe --version
+		if ($LASTEXITCODE -ne 0) { throw 'Cargo failed after installation' }
+	}
+
+	if (-not $hasBinstall) {
+		$installer = Join-Path $workDir 'install-from-binstall-release.ps1'
+		$url = 'https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.ps1'
+		Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $installer
+		& $installer
+		cargo-binstall.exe -V
+		if ($LASTEXITCODE -ne 0) { throw 'cargo-binstall failed after installation' }
+	}
+} finally {
+	Remove-Item -LiteralPath $workDir -Recurse -Force
+}
