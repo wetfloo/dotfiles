@@ -4,12 +4,17 @@ $ProgressPreference = 'SilentlyContinue'
 $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $HOME '.cargo' }
 $env:PATH = (Join-Path $cargoHome 'bin') + [IO.Path]::PathSeparator + $env:PATH
 
-$hasCargo = Get-Command cargo.exe -ErrorAction SilentlyContinue
-if ($hasCargo) {
-	cargo.exe --version > $null
-	$hasCargo = $LASTEXITCODE -eq 0
+function Test-CargoTool($Name, $Argument) {
+	try {
+		& $Name $Argument *> $null
+		return $LASTEXITCODE -eq 0
+	} catch {
+		return $false
+	}
 }
-$hasBinstall = Get-Command cargo-binstall.exe -ErrorAction SilentlyContinue
+
+$hasCargo = Test-CargoTool 'cargo.exe' '--version'
+$hasBinstall = Test-CargoTool 'cargo-binstall.exe' '-V'
 if ($hasCargo -and $hasBinstall) { return }
 
 $workDir = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid()))
@@ -17,6 +22,8 @@ try {
 	if (-not $hasCargo) {
 		if (Get-Command rustup.exe -ErrorAction SilentlyContinue) {
 			rustup.exe toolchain install stable --profile minimal
+			if ($LASTEXITCODE -ne 0) { throw "Toolchain install failed with exit code $LASTEXITCODE" }
+			if (-not (Test-CargoTool 'rustup.exe' 'default')) { rustup.exe default stable }
 		} else {
 			$machine = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
 			$arch = switch ($machine) {
