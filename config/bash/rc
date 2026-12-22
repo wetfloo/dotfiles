@@ -29,6 +29,8 @@ if { command -v 'eza' >/dev/null; }; then
 	alias zd="eza -a | rg '^\.'" # show only dotfiles
 fi
 
+command -v 'fzf' >/dev/null && { eval "$(fzf --bash)"; }
+
 # keep-sorted start
 export BINSTALL_DISABLE_TELEMETRY=true
 export CAVEMAN_TELEMETRY=0
