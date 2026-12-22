@@ -31,6 +31,7 @@ Library
 .config/bat
 .config/btop
 .config/fish
+.config/hyfetch
 .config/kitty
 .config/lazygit
 .config/mpd
