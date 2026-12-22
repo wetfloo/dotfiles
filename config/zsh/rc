@@ -1,0 +1,31 @@
+# vim: set ft=zsh:
+
+export COLORTERM='truecolor'
+export EDITOR='nvim'
+export VISUAL="$EDITOR"
+
+path=("$HOME/.local/bin" $path)
+
+(( $+commands[sccache] )) && export RUSTC_WRAPPER=sccache
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
+(( $+commands[nvim] )) && export MANPAGER="nvim +Man -c 'set nospell'"
+
+export BAT_PAGER='less -S -R'
+
+if (( $+commands[eza] )); then
+	alias zall='eza -al --color=auto --group-directories-first --icons=auto' # all files and dirs, long format
+	alias zal='eza -a --color=auto --group-directories-first --icons=auto' # all files and dirs
+	alias zl='eza -l --color=auto --group-directories-first --icons=auto' # long format
+	alias zt='eza -aT --color=auto --group-directories-first --icons=auto' # tree listing
+	alias zd="eza -a | rg '^\.'" # show only dotfiles
+fi
+
+export BINSTALL_DISABLE_TELEMETRY=true
+export HOMEBREW_NO_ANALYTICS=1
+export DOTNET_CLI_TELEMETRY_OPTOUT=1
+export POWERSHELL_TELEMETRY_OPTOUT=1
+export CAVEMAN_TELEMETRY=0
+export DO_NOT_TRACK=1
+export YARN_ENABLE_TELEMETRY=0
+export DISABLE_TELEMETRY=1
+export DISABLE_ERROR_REPORTING=1
