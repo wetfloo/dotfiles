@@ -13,7 +13,7 @@ fi
 
 tmux set-environment -g TMUX_PLUGIN_MANAGER_PATH "$TMUX_PLUGIN_MANAGER_PATH"
 before=$(printf '%s\n' "$TMUX_PLUGIN_MANAGER_PATH"*/)
-"$tpm/bin/install_plugins"
+"$tpm/bin/install_plugins" | grep -v '^Already installed ".\+"$' || :
 if [ "$before" != "$(printf '%s\n' "$TMUX_PLUGIN_MANAGER_PATH"*/)" ] ||
 	! tmux list-keys -T prefix I 2>/dev/null | grep -Fq "$tpm/bindings/install_plugins"; then
 	tmux source-file "$HOME/.config/tmux/tmux.conf"
