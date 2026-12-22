@@ -57,6 +57,7 @@ outer.bottom = [
 [mode.main.binding]
 cmd-alt-t = [ "fullscreen off", "layout tiles horizontal vertical" ]
 cmd-alt-c = [ "fullscreen off", "layout accordion horizontal vertical" ]
+cmd-alt-b = "exec-and-forget /usr/bin/open -g hammerspoon://toggle-menubar"
 
 cmd-alt-h = [ "focus left --boundaries-action wrap-around-the-workspace", "move-mouse window-lazy-center" ]
 cmd-alt-j = [ "focus down --boundaries-action wrap-around-the-workspace", "move-mouse window-lazy-center" ]
