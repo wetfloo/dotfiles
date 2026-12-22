@@ -1,0 +1,20 @@
+{{ if ne .chezmoi.os "windows" -}}
+#!/usr/bin/env sh
+set -e
+
+export PATH="${CARGO_HOME:-$HOME/.cargo}/bin:$PATH"
+
+if ! cargo --version >/dev/null 2>&1; then
+	if command -v rustup >/dev/null; then
+		rustup toolchain install stable --profile minimal
+	else
+		installer=$(mktemp)
+		trap 'rm -f "$installer"' EXIT
+		curl --proto '=https' --tlsv1.2 -fsS https://sh.rustup.rs -o "$installer"
+		sh "$installer" -y --profile minimal --no-modify-path
+	fi
+	cargo --version
+fi
+
+command -v cargo-binstall >/dev/null || cargo install cargo-binstall --locked
+{{ end -}}
