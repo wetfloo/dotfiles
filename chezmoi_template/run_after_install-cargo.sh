@@ -24,6 +24,11 @@ if ! cargo-binstall -V >/dev/null 2>&1; then
 	cargo-binstall -V
 fi
 
+if ! cargo-install-update --version >/dev/null 2>&1; then
+	cargo-binstall --no-confirm --disable-strategies compile --force cargo-update
+	cargo-install-update --version
+fi
+
 if ! sccache --version >/dev/null 2>&1; then
 	cargo-binstall --no-confirm --disable-strategies compile --force sccache
 	sccache --version
