@@ -43,10 +43,6 @@ if command -vq sccache
 	set -gx RUSTC_WRAPPER sccache
 end
 
-if command -vq zoxide
-	zoxide init fish | source
-end
-
 if command -vq nvim
 	set -gx MANPAGER "nvim +Man! -c 'set nospell'"
 end
@@ -92,6 +88,10 @@ if command -vq caffeinate
 		end
 		return 0
 	end
+end
+
+if command -vq zoxide
+	zoxide init fish | source
 end
 
 if command -vq fzf
