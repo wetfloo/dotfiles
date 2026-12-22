@@ -27,6 +27,8 @@ if test -e "$HOME/.cargo/env.fish"
 	source "$HOME/.cargo/env.fish"
 end
 
+set -x BINSTALL_DISABLE_TELEMETRY true
+
 fish_add_path --move \
 	"$HOME/.local/bin" \
 	"$HOME/.bin" \
