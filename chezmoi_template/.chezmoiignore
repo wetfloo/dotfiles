@@ -31,13 +31,13 @@ Library
 .config/bat
 .config/btop
 .config/fish
-.config/hyfetch
 .config/kitty
 .config/lazygit
 .config/mpd
 .config/ncmpcpp
 .config/neovide
 .config/nvim
+.config/rumdl
 .config/tmux
 .config/topgrade.toml
 .config/yazi
