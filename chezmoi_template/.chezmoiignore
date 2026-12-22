@@ -28,7 +28,6 @@ Library
 {{ if eq .chezmoi.os "windows" }}
 #keep-sorted start
 *.sh
-.cargo
 .config/bat
 .config/btop
 .config/fish
