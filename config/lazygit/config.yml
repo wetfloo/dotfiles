@@ -1,3 +1,4 @@
+disableStartupPopups: true
 gui:
   nerdFontsVersion: "3"
   scrollPastBottom: true
