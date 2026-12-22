@@ -1,4 +1,3 @@
-{{ if ne .chezmoi.os "windows" -}}
 #!/usr/bin/env sh
 set -e
 
@@ -14,4 +13,3 @@ else
 	# A new server needs the plugin path before TPM can query it.
 	TMUX_PLUGIN_MANAGER_PATH="$HOME/.config/tmux/plugins/" "$tpm/bin/install_plugins"
 fi
-{{ end -}}

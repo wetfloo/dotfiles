@@ -1,4 +1,3 @@
-{{ if ne .chezmoi.os "windows" -}}
 #!/usr/bin/env sh
 set -e
 
@@ -21,4 +20,3 @@ if ! command -v cargo-binstall >/dev/null; then
 		https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh -o "$installer"
 	bash "$installer"
 fi
-{{ end -}}
