@@ -1,11 +1,13 @@
 $env:EDITOR = 'nvim'
 
+# keep-sorted start
+$env:BINSTALL_DISABLE_TELEMETRY = 'true'
+$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 $env:DO_NOT_TRACK = '1'
 $env:HOMEBREW_NO_ANALYTICS = '1'
-$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 $env:POWERSHELL_TELEMETRY_OPTOUT = '1'
 $env:YARN_ENABLE_TELEMETRY = '0'
-$env:BINSTALL_DISABLE_TELEMETRY = 'true'
+# keep-sorted end
 
 # PowerShell checks the opt-out before loading the profile,
 # so persist it for future sessions using Windows environment variables.
