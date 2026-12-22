@@ -39,21 +39,21 @@ if test -d /opt/homebrew/opt/llvm
 	set -gx CPPFLAGS "-L/opt/homebrew/opt/llvm/include $CPPFLAGS"
 end
 
-if type -q sccache
+if command -v sccache >/dev/null
 	set -gx RUSTC_WRAPPER sccache
 end
 
-if type -q zoxide
+if command -v zoxide >/dev/null
 	zoxide init fish | source
 end
 
-if type -q nvim
+if command -v nvim >/dev/null
 	set -gx MANPAGER "nvim +Man! -c 'set nospell'"
 end
 
 set -gx BAT_PAGER "less -S -R"
 
-if type -q eza
+if command -v eza >/dev/null
 	alias zall='eza -al --color=auto --group-directories-first --icons=auto' # all files and dirs, long format
 	alias zal='eza -a --color=auto --group-directories-first --icons=auto' # all files and dirs
 	alias zl='eza -l --color=auto --group-directories-first --icons=auto' # long format
@@ -80,7 +80,7 @@ alias deq='xattr -d com.apple.quarantine'
 alias tarcomp='tar -v -c -a -f'
 alias tardecomp='tar -x -f'
 
-if type -q caffeinate
+if command -v caffeinate >/dev/null
 	alias decaf='killall -9 caffeinate'
 
 	function caf
@@ -94,7 +94,7 @@ if type -q caffeinate
 	end
 end
 
-if type -q fzf
+if command -v fzf >/dev/null
 	fzf --fish | source
 end
 
@@ -153,6 +153,6 @@ set -gx DISABLE_TELEMETRY 1
 set -gx DISABLE_ERROR_REPORTING 1
 
 # https://github.com/3rd/image.nvim/tree/4007cddc4cfc1b5ddd49744a38362e7b0432b3a0?tab=readme-ov-file#installing-imagemagick
-#if type -q magick and type -q brew and [ "$(which magick)" = "$(brew --prefix)/bin/magick)" ]
+#if command -v magick >/dev/null and command -v brew >/dev/null and [ "$(which magick)" = "$(brew --prefix)/bin/magick)" ]
 #    set -gx DYLD_LIBRARY_PATH "$(brew --prefix)/lib $DYLD_LIBRARY_PATH"
 #end
