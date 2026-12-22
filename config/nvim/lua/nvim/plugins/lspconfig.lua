@@ -346,6 +346,7 @@ function M:config(_)
 
 	vim.lsp.config("yamlls", {
 		settings = {
+			redhat = { telemetry = { enabled = false } },
 			-- The yaml-language-server actually crashes if I do this with nested
 			-- tables instead of writing the property name with dots. Incredible.
 			-- Anyways this gets me autocomplete for things like GitHub Actions files.
