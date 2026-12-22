@@ -5,4 +5,4 @@ Move into [separate templates](./chezmoi_template/.chezmoitemplates):
 - [x] `nvim`
 - [x] `rumdl`
 - [x] `typst`
-- [ ] `yazi`
+- [x] `yazi`
