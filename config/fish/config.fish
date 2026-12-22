@@ -28,8 +28,6 @@ if test -e "$HOME/.cargo/env.fish"
 	source "$HOME/.cargo/env.fish"
 end
 
-set -x BINSTALL_DISABLE_TELEMETRY true
-
 fish_add_path --move \
 	"$HOME/.local/bin" \
 	"$HOME/.bin" \
@@ -143,6 +141,8 @@ function extract --description "Extract various archive formats"
 		return 1
 	end
 end
+
+set -x BINSTALL_DISABLE_TELEMETRY true
 
 # https://github.com/3rd/image.nvim/tree/4007cddc4cfc1b5ddd49744a38362e7b0432b3a0?tab=readme-ov-file#installing-imagemagick
 #if type -q magick and type -q brew and [ "$(which magick)" = "$(brew --prefix)/bin/magick)" ]
