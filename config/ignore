@@ -1,21 +1,23 @@
 # vim: set ft=gitignore:
 
-!.editorconfig
-!.*ignore
+# keep-sorted start
 !*.*env
-!local.properties
-!.github
-!.gitmodules
-!.gitattributes
-!.stignore*
-!.luarc.json
-!.stylua.toml
-!/.github/*
-!/.changelog/*
-!.chezmoitemplates/
-!.chezmoiignore
+!.*ignore
 !.bash_profile
 !.bashrc
+!.chezmoiignore
+!.chezmoitemplates/
+!.editorconfig
+!.gitattributes
+!.github
+!.gitmodules
+!.luarc.json
+!.rumdl.toml
+!.stignore*
+!.stylua.toml
 !.zprofile
 !.zshrc
-!.rumdl.toml
+!/.changelog/*
+!/.github/*
+!local.properties
+# keep-sorted end
