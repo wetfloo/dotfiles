@@ -143,6 +143,13 @@ function extract --description "Extract various archive formats"
 end
 
 set -x BINSTALL_DISABLE_TELEMETRY true
+set -x HOMEBREW_NO_ANALYTICS 1
+set -x DOTNET_CLI_TELEMETRY_OPTOUT 1
+set -x CAVEMAN_TELEMETRY 0
+set -x DO_NOT_TRACK 1
+set -x YARN_ENABLE_TELEMETRY 0
+set -x DISABLE_TELEMETRY 1
+set -x DISABLE_ERROR_REPORTING 1
 
 # https://github.com/3rd/image.nvim/tree/4007cddc4cfc1b5ddd49744a38362e7b0432b3a0?tab=readme-ov-file#installing-imagemagick
 #if type -q magick and type -q brew and [ "$(which magick)" = "$(brew --prefix)/bin/magick)" ]
