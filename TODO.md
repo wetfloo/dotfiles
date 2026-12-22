@@ -3,6 +3,6 @@ Move into [separate templates](./chezmoi_template/.chezmoitemplates):
 - [x] `bat`
 - [x] `hyfetch`
 - [x] `nvim`
-- [ ] `rumdl`
+- [x] `rumdl`
 - [ ] `typst`
 - [ ] `yazi`
