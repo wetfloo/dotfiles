@@ -3,6 +3,7 @@
 [ -n "$PS1" ] || return
 
 export EDITOR='nvim'
+export VISUAL="$EDITOR"
 export COLORTERM='truecolor'
 
 if [ -x "/opt/homebrew/bin/brew" ]; then
