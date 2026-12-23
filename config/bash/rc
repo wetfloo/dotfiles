@@ -20,8 +20,6 @@ command -v 'zoxide' >/dev/null && { eval "$(zoxide init bash)"; }
 command -v 'fzf' >/dev/null && { eval "$(fzf --bash)"; }
 command -v 'nvim' >/dev/null && { export MANPAGER=$'nvim +Man! -c \'set nospell\''; }
 
-export BAT_PAGER='less -S -R'
-
 if { command -v 'eza' >/dev/null; }; then
 	alias zall='eza -al --color=auto --group-directories-first --icons=auto' # all files and dirs, long format
 	alias zal='eza -a --color=auto --group-directories-first --icons=auto' # all files and dirs

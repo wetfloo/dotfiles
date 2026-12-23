@@ -47,8 +47,6 @@ if command -vq nvim
 	set -gx MANPAGER "nvim +Man! -c 'set nospell'"
 end
 
-set -gx BAT_PAGER "less -S -R"
-
 if command -vq eza
 	alias zall='eza -al --color=auto --group-directories-first --icons=auto' # all files and dirs, long format
 	alias zal='eza -a --color=auto --group-directories-first --icons=auto' # all files and dirs
