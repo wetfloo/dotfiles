@@ -18,6 +18,17 @@ function M:config(_)
 	local color = lackluster.color -- blue, green, red, orange, black, lack, luster, gray1-9
 	lackluster.setup({
 		tweak_highlight = {
+			["@markup.strong"] = {
+				fg = "fg",
+				bold = true,
+			},
+			["@markup.italic"] = {
+				fg = "fg",
+				italic = true,
+			},
+			["@markup.list.markdown"] = {
+				fg = color.blue,
+			},
 			["Comment"] = {
 				fg = color.green,
 			},
