@@ -22,10 +22,10 @@ function M:config(_)
 				fg = color.green,
 			},
 			["@comment"] = {
-				fg = color.green,
+				link = "Comment",
 			},
 			["@comment.documentation"] = {
-				fg = color.green,
+				link = "Comment",
 			},
 			["TelescopeMatching"] = {
 				fg = color.black,
