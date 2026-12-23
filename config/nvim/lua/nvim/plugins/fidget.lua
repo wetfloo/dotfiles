@@ -11,10 +11,14 @@ M.event = "LspAttach"
 M.opts = {
 	notification = {
 		window = {
+			-- Needed so that fidget text doesn't get
+			-- highlighted by lackluster as normal comments.
 			normal_hl = "SpecialComment",
 			winblend = 0,
 		},
 		view = {
+			-- Needed so that fidget text doesn't get
+			-- highlighted by lackluster as normal comments.
 			group_separator_hl = "SpecialComment",
 		},
 	},
