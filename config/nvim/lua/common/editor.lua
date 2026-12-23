@@ -77,6 +77,16 @@ vim.keymap.set(
 vim.keymap.set("x", "p", "\"_dp")
 vim.keymap.set("x", "P", "\"_dP")
 
+vim.keymap.set(
+	"",
+	"<leader>l",
+	function()
+		local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+		vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+	end,
+	{ desc = "Toggle multicursor", remap = false }
+)
+
 if not vim.g.neovide then
 	vim.opt.guifont =
 		"IoskeleyMonoTerm NF,IoskeleyMonoTerm Nerd Font,Iosevka Term,Iosevka Fixed,Iosevka,monospace"
