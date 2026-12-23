@@ -4,7 +4,7 @@ local M = {
 	"j-hui/fidget.nvim",
 }
 
-M.tag = "v1.5.0"
+M.tag = "v2.0.0"
 
 M.event = "LspAttach"
 
