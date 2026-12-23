@@ -18,6 +18,9 @@ function M:config(_)
 	local color = lackluster.color -- blue, green, red, orange, black, lack, luster, gray1-9
 	lackluster.setup({
 		tweak_highlight = {
+			["Comment"] = {
+				fg = color.green,
+			},
 			["@comment"] = {
 				fg = color.green,
 			},
