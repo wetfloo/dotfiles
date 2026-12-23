@@ -17,6 +17,9 @@ M.cmd = { "Telescope" }
 
 M.opts = {
 	defaults = {
+		dynamic_preview_title = true,
+		path_display = { filename_first = { reverse_directories = true } },
+
 		mappings = {
 			i = {
 				["<C-u>"] = false,
