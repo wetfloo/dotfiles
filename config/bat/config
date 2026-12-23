@@ -3,6 +3,7 @@
 # Useful for mouse scroll inside tmux.
 # Required `less` version >= 551.
 # This might disable text selection, unless you press shift.
+# `--chop-long-lines` is not required for this, it's just an additional argument.
 --pager="less --RAW-CONTROL-CHARS --chop-long-lines --quit-if-one-screen --mouse"
 
 # Syntax mappings: map a certain filename pattern to a language.
