@@ -1,13 +1,4 @@
-local function readonlify_table(table)
-	setmetatable(table, {
-		__index = table,
-		__newindex = function() end,
-	})
-end
-
 local M = {}
-
-M.readonlify_table = readonlify_table
 
 --- Finds all open windows that match the given {ft}
 --- @param ft string
@@ -96,5 +87,4 @@ function M.dir_contains(dir, name)
 	return false
 end
 
-readonlify_table(M)
 return M
