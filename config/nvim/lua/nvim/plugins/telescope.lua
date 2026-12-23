@@ -114,10 +114,10 @@ function M:init()
 	end, { desc = "Last picker" })
 end
 
-function M:opts(_)
+function M:config(opts)
 	-- Enable telescope fzf native, if installed
 	pcall(require("telescope").load_extension, "fzf")
-	return {}
+	require("telescope").setup(opts)
 end
 
 return M
