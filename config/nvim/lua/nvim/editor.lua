@@ -189,6 +189,10 @@ vim.keymap.set(
 vim.keymap.set("x", "<C-a>", "<C-a>gv")
 vim.keymap.set("x", "<C-x>", "<C-x>gv")
 
+vim.keymap.set("n", "<leader>zz", function()
+	vim.cmd("SpellToggle")
+end, { desc = "Spell toggle" })
+
 local function yank_file_local(keys, expand_str, obj_desc)
 	vim.keymap.set("n", "<leader>n" .. keys, function()
 		-- :help filename-modifiers
@@ -324,21 +328,9 @@ vim.o.spelloptions = "camel"
 vim.fn.mkdir(vim.fs.joinpath(vim.fn.stdpath("data"), "site"), "p")
 require("nvim.spellfile").config({ confirm = false })
 
-local insert_spell =
-	vim.api.nvim_create_augroup("InsertSpell", { clear = true })
-
-vim.api.nvim_create_autocmd("User", {
-	group = insert_spell,
-	pattern = "InsertModeEnter",
-	nested = true, -- Allow SpellFileMissing to run on first use.
-	callback = function()
-		vim.wo.spell = true
-		-- Neovim 0.12 toggles spell off after downloading a dictionary.
-		if not vim.wo.spell then
-			vim.wo.spell = true
-		end
-	end,
-})
+vim.api.nvim_create_user_command("SpellToggle", function()
+	vim.o.spell = not vim.o.spell
+end, { desc = "Toggle spell" })
 
 vim.api.nvim_create_autocmd("User", {
 	group = insert_spell,
