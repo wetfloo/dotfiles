@@ -39,6 +39,14 @@ if test -d /opt/homebrew/opt/llvm
 	set -gx CPPFLAGS "-L/opt/homebrew/opt/llvm/include $CPPFLAGS"
 end
 
+if command -vq zoxide
+	zoxide init fish | source
+end
+
+if command -vq fzf
+	fzf --fish | source
+end
+
 if command -vq sccache
 	set -gx RUSTC_WRAPPER sccache
 end
@@ -87,14 +95,6 @@ if command -vq caffeinate
 		end
 		return 0
 	end
-end
-
-if command -vq zoxide
-	zoxide init fish | source
-end
-
-if command -vq fzf
-	fzf --fish | source
 end
 
 function sshpf -d "Port forward using ssh" -w "ssh" -a localport remoteport host
