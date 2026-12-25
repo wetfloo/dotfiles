@@ -70,10 +70,10 @@ alias shizukustart='adb shell /data/app/~~zjlb9yl1jh2ZUm-gurEdOQ==/moe.shizuku.p
 
 alias rm='rm -i'
 
-alias deq='xattr -d com.apple.quarantine'
+abbr --add --position command deq 'xattr -d com.apple.quarantine'
 
-alias tarcomp='tar -v -c -a -f'
-alias tardecomp='tar -x -f'
+abbr --add --position command tarcomp 'tar -v -c -a -f'
+abbr --add --position command tardecomp 'tar -x -f'
 
 if command -vq caffeinate
 	alias decaf='killall -9 caffeinate'
