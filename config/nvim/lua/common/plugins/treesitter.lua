@@ -28,6 +28,7 @@ function M:build()
 		"gowork",
 		"groovy",
 		"java",
+		"javascript",
 		"json",
 		"kotlin",
 		"lua",
