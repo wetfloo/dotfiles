@@ -4,7 +4,7 @@ local M = {
 	"junegunn/fzf",
 }
 
-M.build = function()
+function M:build()
 	vim.fn["fzf#install"]()
 end
 
