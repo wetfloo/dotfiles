@@ -5,14 +5,12 @@ local M = {
 	"nvim-treesitter/nvim-treesitter",
 }
 
-M.build = ":TSUpdate"
-
 M.branch = "main"
 
 M.lazy = false
 
 function M:build()
-	require("nvim-treesitter").install({
+	local parsers = {
 		"asm",
 		"awk",
 		"bash",
@@ -45,7 +43,12 @@ function M:build()
 		"vimdoc",
 		"xml",
 		"yaml",
-	})
+	}
+
+	local treesitter = require("nvim-treesitter")
+
+	treesitter.update():wait()
+	treesitter.install(parsers):wait()
 end
 
 function M:init()
