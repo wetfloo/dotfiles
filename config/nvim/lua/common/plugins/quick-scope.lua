@@ -15,7 +15,7 @@ local function modes(key)
 	return { key, mode = { "n", "x", "o" } }
 end
 
-M.keys = function()
+function M:keys()
 	local result = {}
 
 	for _, k in ipairs(keys) do
