@@ -72,8 +72,8 @@ alias rm='rm -i'
 
 abbr --add --position command deq 'xattr -d com.apple.quarantine'
 
-abbr --add --position command tarcomp 'tar -v -c -a -f'
-abbr --add --position command tardecomp 'tar -x -f'
+abbr --add --command tar comp -- '-v -c -a -f'
+abbr --add --command tar decomp -- '-x -f'
 
 if command -vq caffeinate
 	alias decaf='killall -9 caffeinate'
