@@ -101,7 +101,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 
 vim.api.nvim_create_user_command("LineEndCleanup", [[%s/\s\+$//e]], {
 	nargs = 0,
-	desc = "remove",
+	desc = "Remove trailing whitespace",
 })
 
 vim.api.nvim_create_autocmd("BufEnter", {
