@@ -12,8 +12,10 @@ fi
 
 [ -f "$HOME/.cargo/env" ] && { . "$HOME/.cargo/env"; }
 
-export PATH="$HOME/.local/bin:$PATH"
 [ -d "$HOME/.docker/bin" ] && { export PATH="$HOME/.docker/bin:$PATH"; }
+[ -d "$HOME/go/bin" ] && { export PATH="$HOME/go/bin:$PATH"; }
+[ -d "$HOME/.bin" ] && { export PATH="$HOME/.bin:$PATH"; }
+[ -d "$HOME/.local/bin" ] && { export PATH="$HOME/.local/bin:$PATH"; }
 
 command -v 'sccache' >/dev/null && { export RUSTC_WRAPPER=sccache; }
 command -v 'zoxide' >/dev/null && { eval "$(zoxide init bash)"; }

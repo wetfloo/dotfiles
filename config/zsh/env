@@ -10,6 +10,7 @@ if [[ -r "$HOME/.cargo/env" ]]; then
 	source "$HOME/.cargo/env"
 fi
 
-if [[ -d "$HOME/.docker/bin" ]]; then
-	path+=("$HOME/.docker/bin")
-fi
+[[ -d "$HOME/.local/bin" ]] && path+=("$HOME/.local/bin")
+[[ -d "$HOME/.bin" ]] && path+=("$HOME/.local/bin")
+[[ -d "$HOME/.docker/bin" ]] && path+=("$HOME/.docker/bin")
+[[ -d "$HOME/go/bin" ]] && path+=("$HOME/go/bin")
