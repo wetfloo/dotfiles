@@ -1,3 +1,6 @@
 [submodule "typst-cv-template"]
 	path = external_typst-cv-template
 	url = https://github.com/wetfloo/typst-cv-template.git
+[submodule "skills/prompt-master"]
+	path = config/agents/skills/prompt-master
+	url = https://github.com/nidhinjs/prompt-master.git
