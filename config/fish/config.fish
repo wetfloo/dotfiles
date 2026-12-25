@@ -45,6 +45,7 @@ end
 
 if command -vq nvim
 	set -gx MANPAGER "nvim +Man! -c 'set nospell'"
+	abbr --add v 'nvim'
 end
 
 if command -vq eza
