@@ -11,6 +11,7 @@ M.lazy = false
 
 function M:build()
 	local parsers = {
+		-- keep-sorted start
 		"asm",
 		"awk",
 		"bash",
@@ -43,6 +44,7 @@ function M:build()
 		"vimdoc",
 		"xml",
 		"yaml",
+		-- keep-sorted end
 	}
 
 	local treesitter = require("nvim-treesitter")
