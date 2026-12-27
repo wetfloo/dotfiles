@@ -1,1 +1,6 @@
-{{- template "ghostty/config.tmpl" . -}}
+{{ with lookPath "fish" -}}
+command = {{ . }}
+{{ end -}}
+font-size = 18
+
+config-file = {{ joinPath .chezmoi.workingTree "config" "ghostty" "config" }}
