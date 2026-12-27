@@ -14,7 +14,8 @@ font-feature="-calt,-dlig"
 font-thicken = true
 
 cursor-style-blink = false
-cursor-invert-fg-bg = true
+cursor-color = cell-foreground
+cursor-text = cell-background
 cursor-style = block
 
 mouse-hide-while-typing = true
