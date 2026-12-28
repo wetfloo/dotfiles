@@ -41,6 +41,8 @@ end
 
 if command -vq zoxide
 	zoxide init fish | source
+else
+	alias z='cd'
 end
 
 if command -vq fzf
@@ -62,6 +64,10 @@ if command -vq eza
 	alias zl='eza -l --color=auto --group-directories-first --icons=auto' # long format
 	alias zt='eza -aT --color=auto --group-directories-first --icons=auto' # tree listing
 	alias zd="eza -a | rg '^\.'" # show only dotfiles
+else
+	alias zall='ls -la'
+	alias zal='ls -a'
+	alias zl='ls -l'
 end
 
 alias rust-rdoc='python3 -m http.server 8000 --bind 127.0.0.1 --directory "$(rustc --print sysroot)/share/doc/rust/html"'
