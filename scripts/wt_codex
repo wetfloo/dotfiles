@@ -2,10 +2,16 @@
 
 set -euo pipefail
 
-pane=${1:-$(tmux list-panes -s -f '#{==:#{pane_current_command},codex}' -F '#{pane_id}')}
+pane=${1:-$(tmux list-panes -f '#{==:#{pane_current_command},codex}' -F '#{pane_id}')}
+if [[ -z $pane ]]; then
+	pane=$(tmux list-panes -s -f '#{==:#{pane_current_command},codex}' -F '#{pane_id}')
+fi
 if [[ ! $pane =~ ^%[0-9]+$ ]]; then
 	printf 'Expected one Codex pane in this session. Usage: wt_codex [%%PANE_ID]\n' >&2
 	exit 1
+fi
+if [[ $(tmux display-message -pt "$pane" '#{pane_current_command}:#{pane_in_mode}') != codex:0 ]]; then
+	exec tmux display-message 'Select a Codex pane outside copy mode'
 fi
 
 # Command Center prefixes every row, including blank lines and wrapped paths.
@@ -17,19 +23,14 @@ capture_chat() {
 	'
 }
 
-read -r state row <<< "$(tmux display-message -pt "$pane" '#{pane_current_command}:#{pane_in_mode}:#{cursor_flag} #{cursor_y}')"
 previous=$(capture_chat)
-if [[ $state != codex:0:1 || $(sed -n "$((row + 1))p" <<< "$previous") != '› Ask Codex to do anything' ]]; then
-	exec tmux display-message 'Open an empty Codex prompt first'
-fi
-
 tmux select-window -t "$pane" \; select-pane -t "$pane"
 tmux send-keys -t "$pane" -l /worktree
 # Only submit when Codex offers the slash command.
 for ((i = 0; i < 20; i++)); do
 	sleep 0.1
 	screen=$(capture_chat)
-	if [[ $screen == *'› /worktree  '* && $screen == *$'› /worktree\n'* ]]; then
+	if [[ $screen == *'› /worktree  '* && ${screen##*'› '} == /worktree$'\n'* ]]; then
 		tmux send-keys -t "$pane" Enter
 		break
 	fi
