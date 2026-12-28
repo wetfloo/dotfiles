@@ -257,7 +257,7 @@ function fish_prompt
 	end
 
 	if test -z "$__prompt_identity"
-		set -l hostname_clean "$(string replace -r '\.local$' '' -- "$hostname")"
+		set -l hostname_clean "$(string replace -r '\.local(domain)?$' '' -- "$hostname")"
 		set -l separator "$(set_color -d) :: $(set_color normal)"
 		set __prompt_identity "$(whoami)@$hostname_clean$separator$(__prompt_get_os_logo_and_color) "
 	end
