@@ -31,7 +31,7 @@ end
 fish_add_path --move \
 	"$HOME/.local/bin" \
 	"$HOME/.bin" \
-	"$HOME/.cargo/bin"
+	"$HOME/.cargo/bin" \
 	"$HOME/go/bin" \
 	"$HOME/.docker/bin"
 
