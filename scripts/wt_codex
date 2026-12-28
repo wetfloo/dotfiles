@@ -61,7 +61,7 @@ tmux set-option -pt "$pane" @wt_codex "$$"
 		tmux_join "$directory"
 		while read -r session path; do
 			if [[ $path == "$directory" ]]; then
-				tmux break-pane -s "$pane" -t "$session:"
+				tmux break-pane -b -s "$pane" -t "$session:3"
 				exit 0
 			fi
 		done < <(tmux list-sessions -F '#{session_id} #{session_path}')
