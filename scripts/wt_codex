@@ -7,17 +7,28 @@ if [[ ! $pane =~ ^%[0-9]+$ ]]; then
 	printf 'Expected one Codex pane in this session. Usage: wt_codex [%%PANE_ID]\n' >&2
 	exit 1
 fi
-if [[ $(tmux display-message -pt "$pane" '#{pane_current_command}:#{pane_in_mode}:#{cursor_x}') != codex:0:2 ]]; then
+
+# Command Center prefixes every row, including blank lines and wrapped paths.
+capture_chat() {
+	tmux capture-pane -pt "$pane" | awk '
+		NR == 1 { sidebar = /Command Center.*│/ }
+		sidebar { sub(/^[^│]*│ ?/, "") }
+		{ print }
+	'
+}
+
+read -r state row <<< "$(tmux display-message -pt "$pane" '#{pane_current_command}:#{pane_in_mode}:#{cursor_flag} #{cursor_y}')"
+previous=$(capture_chat)
+if [[ $state != codex:0:1 || $(sed -n "$((row + 1))p" <<< "$previous") != '› Ask Codex to do anything' ]]; then
 	exec tmux display-message 'Open an empty Codex prompt first'
 fi
 
-previous=$(tmux capture-pane -pt "$pane")
 tmux select-window -t "$pane" \; select-pane -t "$pane"
 tmux send-keys -t "$pane" -l /worktree
 # Only submit when Codex offers the slash command.
 for ((i = 0; i < 20; i++)); do
 	sleep 0.1
-	screen=$(tmux capture-pane -pt "$pane")
+	screen=$(capture_chat)
 	if [[ $screen == *'› /worktree  '* && $screen == *$'› /worktree\n'* ]]; then
 		tmux send-keys -t "$pane" Enter
 		break
@@ -36,7 +47,7 @@ tmux set-option -pt "$pane" @wt_codex "$$"
 	for ((i = 0; i < 240; i++)); do
 		sleep 0.25
 		[[ $(tmux display-message -pt "$pane" '#{pane_current_command}:#{@wt_codex}') == "codex:$$" ]] || exit 0
-		screen=$(tmux capture-pane -pt "$pane")
+		screen=$(capture_chat)
 		[[ $screen == *'• Working directory changed to: '* ]] || continue
 		# Codex wraps long paths across rows even with capture-pane -J.
 		path=${screen##*'• Working directory changed to: '}
