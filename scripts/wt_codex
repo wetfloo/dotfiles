@@ -23,6 +23,7 @@ capture_chat() {
 	'
 }
 
+original_dir=$(tmux display-message -pt "$pane" '#{pane_current_path}')
 previous=$(capture_chat)
 tmux select-window -t "$pane" \; select-pane -t "$pane"
 tmux send-keys -t "$pane" -l /worktree
@@ -61,7 +62,11 @@ tmux set-option -pt "$pane" @wt_codex "$$"
 		tmux_join "$directory"
 		while read -r session path; do
 			if [[ $path == "$directory" ]]; then
-				tmux break-pane -b -s "$pane" -t "$session:3"
+				# Swap in an empty pane to preserve the original window and split layout.
+				replacement=$(tmux new-window -bEP -F '#{pane_id}' -t "$session:3")
+				tmux swap-pane -Z -s "$pane" -t "$replacement"
+				tmux respawn-pane -t "$replacement" -c "$original_dir"
+				tmux send-keys -t "$replacement" codex Enter
 				exit 0
 			fi
 		done < <(tmux list-sessions -F '#{session_id} #{session_path}')
