@@ -2,22 +2,16 @@
 
 `chezmoi` manages the directory and file symlinks declared in
 [`chezmoi_template/`](chezmoi_template/). Configuration are located in [`config/`](config/).
-[`config_custom/`](config_custom/) is meant for other configuration that isn't meant to be linked
+[`config_custom/`](config_custom/) is used for other configuration that isn't meant to be linked
 directly.
 
 ## Setup
 
 Install [chezmoi](https://www.chezmoi.io/install/) and [Git LFS](https://git-lfs.com/).
 
-On macOS, run:
-
-```sh
-brew install chezmoi git-lfs
-```
-
-On Windows, enable
+On Windows, you should enable
 [Developer Mode](https://www.chezmoi.io/user-guide/machines/windows/#create-symlinks)
-before applying dotfiles so chezmoi can create symlinks such as `~/AppData/Local/nvim`.
+before applying dotfiles so chezmoi can create symlinks.
 
 ### New machine
 
@@ -27,12 +21,17 @@ mkdir -p "$HOME/Projects"
 chezmoi init wetfloo/dotfiles --ssh --apply --git-lfs --source "$HOME/Projects/dotfiles"
 ```
 
-Or, if you don't have `chezmoi` installed and want to one-shot it:
+For a server, assuming that:
+
+- ssh keys aren't available and aren't forwarded
+- Pictures are irrelevant
+- Latest chezmoi version can't be installed from the package manager
+
+You can do the following:
 
 ```sh
-git lfs install
 mkdir -p "$HOME/Projects"
-sh -c "$(curl -fsLS https://get.chezmoi.io/lb)" -- init wetfloo/dotfiles --ssh --apply --git-lfs --source "$HOME/Projects/dotfiles"
+sh -c "$(curl -fsLS https://get.chezmoi.io/lb)" -- init wetfloo/dotfiles --apply --git-lfs=false --source "$HOME/Projects/dotfiles"
 ```
 
 ## Usage
