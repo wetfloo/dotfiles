@@ -3,6 +3,7 @@
   tasks:
     - name: Install Homebrew formulae
       community.general.homebrew:
+        state: present
         name:
           # keep-sorted start
           - ansible
@@ -63,9 +64,9 @@
           - yt-dlp
           - zoxide
           # keep-sorted end
-        state: present
     - name: Install Homebrew casks
       community.general.homebrew:
+        state: present
         name:
           # keep-sorted start
           - aerospace
@@ -111,4 +112,3 @@
           - vlc
           - xld
           # keep-sorted end
-        state: present
