@@ -132,3 +132,7 @@
           - vlc
           - xld
           # keep-sorted end
+
+  handlers:
+    - name: Stop tmux server
+      ansible.builtin.meta: noop
