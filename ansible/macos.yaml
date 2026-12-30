@@ -3,10 +3,8 @@
 
   pre_tasks:
     - name: Install Homebrew
-      ansible.builtin.shell: |
-        installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh) || exit 1
-        /usr/bin/env bash -c "$installer"
-      args:
+      ansible.builtin.script:
+        cmd: scripts/install-homebrew.sh
         creates: /opt/homebrew/bin/brew
       environment:
         NONINTERACTIVE: "1"
