@@ -65,4 +65,50 @@
           # keep-sorted end
         state: present
     - name: Install Homebrew casks
-      ansible.builtin.meta: noop
+      community.general.homebrew:
+        name:
+          # keep-sorted start
+          - aerospace
+          - android-commandlinetools
+          - android-file-transfer
+          - android-platform-tools
+          - audacity
+          - balenaetcher
+          - codex
+          - docker-desktop
+          - font-fira-sans
+          - font-iosevka
+          - font-ioskeley-mono
+          - font-ioskeley-mono-term-nerd-font
+          - font-monocraft
+          - font-source-code-pro
+          - font-source-serif-4
+          - font-symbols-only-nerd-font
+          - foobar2000
+          - ghostty
+          - gimp
+          - hammerspoon
+          - handbrake-app
+          - iina
+          - keepassxc
+          - krita
+          - linearmouse
+          - localsend
+          - lulu
+          - monitorcontrol
+          - neardrop
+          - neovide-app
+          - netnewswire
+          - obs
+          - obsidian
+          - ollama-app
+          - openmtp
+          - pearcleaner
+          - powerflow
+          - rustdesk
+          - syncthing-app
+          - utm
+          - vlc
+          - xld
+          # keep-sorted end
+        state: present
