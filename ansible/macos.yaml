@@ -1,3 +1,8 @@
 - name: Install packages
   hosts: localhost
   tasks:
+    - name: Install Homebrew formulae
+      ansible.builtin.meta: noop
+
+    - name: Install Homebrew casks
+      ansible.builtin.meta: noop
