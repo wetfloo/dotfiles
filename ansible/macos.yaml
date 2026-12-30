@@ -13,7 +13,7 @@
   tasks:
     - name: Prepare Projects directory
       ansible.builtin.file:
-        path: "{{ ansible_facts['user_dir'], 'Projects' | path_join }}"
+        path: "{{ [ansible_facts['user_dir'], 'Projects'] | path_join }}"
         state: directory
 
     - name: Add Homebrew taps
@@ -157,7 +157,7 @@
     - name: Install TPM (tmux)
       ansible.builtin.script:
         cmd: ../chezmoi_template/run_onchange_after_install-tpm.sh
-        creates: "{{ ansible_facts['user_dir'], '.config', 'tmux', 'plugins', 'tpm' | path_join }}"
+        creates: "{{ [ansible_facts['user_dir'], '.config', 'tmux', 'plugins', 'tpm'] | path_join }}"
       notify:
         - Stop tmux server
 
