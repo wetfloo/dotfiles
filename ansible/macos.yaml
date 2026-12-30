@@ -27,6 +27,7 @@
           - lzt1008/powerflow   # powerflow
           - nikitabobko/tap     # aerospace
           # keep-sorted end
+
     - name: Install Homebrew formulae
       community.general.homebrew:
         state: present
@@ -90,6 +91,7 @@
           - yt-dlp
           - zoxide
           # keep-sorted end
+
     - name: Install Homebrew casks
       community.general.homebrew:
         state: present
