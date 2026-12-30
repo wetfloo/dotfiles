@@ -2,7 +2,9 @@
   hosts: localhost
   tasks:
     - name: Install Homebrew formulae
-      ansible.builtin.meta: noop
+      community.general.homebrew:
+        name:
+        state: 'present'
 
     - name: Install Homebrew casks
       ansible.builtin.meta: noop
