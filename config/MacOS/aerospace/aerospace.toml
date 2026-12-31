@@ -44,11 +44,11 @@ preset = "qwerty"
 [gaps]
 inner.vertical = [
 	{ monitor."Built-in (Retina)? Display" = 0 },
-	8,
+	16,
 ]
 inner.horizontal = [
 	{ monitor."Built-in (Retina)? Display" = 0 },
-	8,
+	16,
 ]
 
 outer.left = [
