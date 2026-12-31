@@ -1,8 +1,8 @@
 [include]
 	path = {{ joinPath .chezmoi.workingTree "config" "git" "gitconfig_global" }}
 [user]
-	name = wetfloo
-	email = frozenyonder@gmail.com
+	name = {{ .gitName }}
+	email = {{ .gitEmail }}
 	signingKey = key::{{ include (joinPath .chezmoi.workingTree "config" "ssh" "id_ed25519.pub") | trim }}
 {{ if eq .chezmoi.os "windows" }}
 [core]
