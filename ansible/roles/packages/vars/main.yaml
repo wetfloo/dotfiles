@@ -1,0 +1,23 @@
+packages_common:
+  # keep-sorted start
+  - git
+  # keep-sorted end
+
+packages_by_manager:
+  homebrew:
+    # keep-sorted start
+    - fd
+    - llvm
+    # keep-sorted end
+
+  apt:
+    # keep-sorted start
+    - fd-find
+    - build-essential
+    # keep-sorted end
+
+  pacman:
+    # keep-sorted start
+    - fd
+    - base-devel
+    # keep-sorted end
