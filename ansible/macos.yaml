@@ -30,11 +30,8 @@
           - fish
 
     - name: Check existing Cargo install and shell environment scripts
-      ansible.builtin.shell: |
-        test -s "$HOME/.cargo/env" &&
-        test -s "$HOME/.cargo/env.fish" &&
-        . "$HOME/.cargo/env" &&
-        cargo --version
+      ansible.builtin.script:
+        cmd: scripts/check-cargo.sh
       register:
         result_cargo_installation_check
       changed_when: false
@@ -46,6 +43,7 @@
     - name: Install Rust and Cargo using rustup
       ansible.builtin.script:
         cmd: scripts/install-cargo.sh
+      when: result_cargo_installation_check.rc != 0
 
     - name: Add Homebrew taps
       community.general.homebrew_tap:
