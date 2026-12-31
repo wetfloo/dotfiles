@@ -16,3 +16,4 @@
     creates: /opt/homebrew/bin/brew
   environment:
     NONINTERACTIVE: "1"
+  when: ansible_facts['distribution'] == 'MacOSX'
