@@ -7,19 +7,6 @@
     - cargo
 
   tasks:
-    - name: Check global Git LFS configuration
-      ansible.builtin.command: git config --global --get filter.lfs.process
-      register: result_git_lfs_filter
-      changed_when: false
-      failed_when: result_git_lfs_filter.rc not in [0, 1]
-      # This command only reads configuration,
-      # so it's safe to run on dry runs.
-      check_mode: false
-
-    - name: Initialize Git LFS globally
-      ansible.builtin.command: git lfs install --skip-repo
-      when: result_git_lfs_filter.rc == 1
-
     - name: Install TPM (tmux)
       ansible.builtin.script:
         cmd: ../chezmoi_template/run_onchange_after_install-tpm.sh
