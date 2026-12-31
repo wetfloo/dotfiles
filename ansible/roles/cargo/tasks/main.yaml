@@ -26,7 +26,7 @@
       # so it's safe to run on dry runs.
       check_mode: false
 
-- name: Install cargo-binstall and cargo-update
+- name: Install packages
   community.general.cargo:
     state: present
     locked: true
