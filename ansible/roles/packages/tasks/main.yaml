@@ -1,3 +1,10 @@
+- name: Prepare package manager
+  ansible.builtin.include_tasks:
+    vars:
+      tasks_file: "{{ package_manager }}.pre.yaml"
+    file: "{{ tasks_file }}"
+    when: tasks_file is file
+
 - name: Install common packages
   ansible.builtin.package:
     state: present
@@ -8,11 +15,9 @@
       }}
   become: "{{ package_manager != 'homebrew' }}"
 
-- name: Run package-manager-specific tasks
-  ansible.builtin.include_tasks: "{{ package_manager }}.yaml"
-  when: >-
-    package_manager in [
-      'homebrew',
-      'apt',
-      'pacman',
-    ]
+- name: Run other package-manager-specific tasks
+  ansible.builtin.include_tasks:
+    vars:
+      tasks_file: "{{ package_manager }}.post.yaml"
+    file: "{{ tasks_file }}"
+    when: tasks_file is file

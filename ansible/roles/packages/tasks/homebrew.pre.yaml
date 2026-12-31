@@ -9,9 +9,3 @@
       - lzt1008/powerflow   # powerflow
       - nikitabobko/tap     # aerospace
       # keep-sorted end
-
-- name: Install Homebrew casks
-  community.general.homebrew_cask:
-    state: present
-    name: "{{ homebrew_casks }}"
-  when: "package_manager == 'homebrew' and ansible_facts['distribution'].lower() == 'macosx'"
