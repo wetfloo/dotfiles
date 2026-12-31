@@ -53,16 +53,16 @@ inner.horizontal = [
 
 outer.left = [
 	{ monitor."Built-in (Retina)? Display" = 0 },
-	8,
+	24,
 ]
 outer.right = [
 	{ monitor."Built-in (Retina)? Display" = 0 },
-	8,
+	24,
 ]
 outer.top = 0
 outer.bottom = [
 	{ monitor."Built-in (Retina)? Display" = 0 },
-	8,
+	16,
 ]
 
 [mode.main.binding]
