@@ -78,6 +78,14 @@ packages_by_manager:
     - fd
     # keep-sorted end
 
+homebrew_taps:
+    # keep-sorted start
+    - felixkratz/formulae # sketchybar
+    - grishka/grishka     # neardrop
+    - lzt1008/powerflow   # powerflow
+    - nikitabobko/tap     # aerospace
+    # keep-sorted end
+
 homebrew_casks:
   # keep-sorted start
   - aerospace
