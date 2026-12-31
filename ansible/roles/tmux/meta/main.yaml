@@ -1,4 +1,3 @@
 dependencies:
-  - role:
-      - bootstrap
-      - git
+  - role: bootstrap
+  - role: git
