@@ -1,3 +1,5 @@
+package_manager: "{{ ansible_package_use | default(ansible_facts['pkg_mgr'] | lower) }}"
+
 projects_user_dir: >-
   {{
     [

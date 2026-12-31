@@ -1,5 +1,3 @@
-package_manager: "{{ ansible_package_use | default(ansible_facts['pkg_mgr'] | lower) }}"
-
 packages_common:
   # keep-sorted start
   - ansible
