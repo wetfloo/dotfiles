@@ -3,6 +3,7 @@
     state: present
     name:
       - tmux
+  become: "{{ package_manager != 'homebrew' }}"
 
 - name: Install TPM
   ansible.builtin.script:

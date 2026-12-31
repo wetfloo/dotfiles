@@ -3,3 +3,4 @@
     state: present
     name:
       - fish
+  become: "{{ package_manager != 'homebrew' }}"

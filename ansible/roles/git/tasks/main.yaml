@@ -6,6 +6,7 @@
       - git
       - git-lfs
       # keep-sorted end
+  become: "{{ package_manager != 'homebrew' }}"
 
 - name: Check global Git LFS configuration
   ansible.builtin.command: git config --global --get filter.lfs.process
