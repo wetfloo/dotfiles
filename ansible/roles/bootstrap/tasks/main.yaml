@@ -1,13 +1,6 @@
 - name: Prepare Projects directory
   ansible.builtin.file:
-    path: >-
-      {{
-        [
-          ansible_facts['user_dir'],
-          'Projects'
-        ]
-        | path_join
-      }}
+    path: "{{ projects_user_dir }}"
     state: directory
 
 - name: Run OS-specific tasks
