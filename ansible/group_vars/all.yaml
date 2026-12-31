@@ -1,4 +1,10 @@
-projects_user_dir: "{{ [ansible_facts['user_dir'], 'Projects'] | path_join }}"
+projects_user_dir: >-
+  {{
+    [
+      ansible_facts['user_dir'],
+      'Projects',
+    ] | path_join
+  }}
 
 dev_environment:
   PATH: >-
