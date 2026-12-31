@@ -6,14 +6,6 @@
     - packages
     - cargo
 
-  pre_tasks:
-    - name: Install Homebrew
-      ansible.builtin.script:
-        cmd: scripts/install-homebrew.sh
-        creates: /opt/homebrew/bin/brew
-      environment:
-        NONINTERACTIVE: "1"
-
   tasks:
     - name: Check global Git LFS configuration
       ansible.builtin.command: git config --global --get filter.lfs.process

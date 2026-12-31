@@ -9,3 +9,10 @@
         | path_join
       }}
     state: directory
+
+- name: Install Homebrew
+  ansible.builtin.script:
+    cmd: scripts/install-homebrew.sh
+    creates: /opt/homebrew/bin/brew
+  environment:
+    NONINTERACTIVE: "1"
