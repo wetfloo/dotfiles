@@ -1,1 +1,18 @@
 projects_user_dir: "{{ [ansible_facts['user_dir'], 'Projects'] | path_join }}"
+
+dev_environment:
+  PATH: >-
+    {{
+      (
+        [
+          ansible_facts['user_dir'] ~ '/.cargo/bin',
+          ansible_facts['user_dir'] ~ '/.local/bin'
+        ]
+        + (
+          ['/opt/homebrew/bin', '/usr/local/bin']
+          if ansible_facts['system'] == 'Darwin'
+          else []
+        )
+        + [ansible_facts['env']['PATH']]
+      ) | join(':')
+    }}
