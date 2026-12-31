@@ -2,6 +2,7 @@
   hosts: localhost
   gather_facts: true
   roles:
+    - bootstrap
     - packages
     - cargo
 
@@ -14,18 +15,6 @@
         NONINTERACTIVE: "1"
 
   tasks:
-    - name: Prepare Projects directory
-      ansible.builtin.file:
-        path: >-
-          {{
-            [
-              ansible_facts['user_dir'],
-              'Projects'
-            ]
-            | path_join
-          }}
-        state: directory
-
     - name: Install fish shell
       community.general.homebrew:
         state: present

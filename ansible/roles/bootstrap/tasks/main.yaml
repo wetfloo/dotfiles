@@ -1,0 +1,11 @@
+- name: Prepare Projects directory
+  ansible.builtin.file:
+    path: >-
+      {{
+        [
+          ansible_facts['user_dir'],
+          'Projects'
+        ]
+        | path_join
+      }}
+    state: directory
