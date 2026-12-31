@@ -3,7 +3,7 @@
 [user]
 	name = wetfloo
 	email = frozenyonder@gmail.com
-	signingKey = key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPpplCpjDaNMwzlS4VROXZLvpt2q2Ta22OxXMtuQj88s
+	signingKey = key::{{ include (joinPath .chezmoi.workingTree "config" "ssh" "id_ed25519.pub") | trim }}
 {{ if eq .chezmoi.os "windows" }}
 [core]
 	longpaths = true
