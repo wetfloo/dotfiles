@@ -10,10 +10,5 @@
       }}
     state: directory
 
-- name: Install Homebrew
-  ansible.builtin.script:
-    cmd: install-homebrew.sh
-    creates: /opt/homebrew/bin/brew
-  environment:
-    NONINTERACTIVE: "1"
-  when: ansible_facts['distribution'] == 'MacOSX'
+- name: Run OS-specific tasks
+  ansible.builtin.include_tasks: "{{ ansible_facts['system'] }}.yaml"
