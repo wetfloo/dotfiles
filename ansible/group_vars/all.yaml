@@ -11,8 +11,8 @@ dev_environment:
     {{
       (
         [
-          ansible_facts['user_dir'] ~ '/.cargo/bin',
-          ansible_facts['user_dir'] ~ '/.local/bin'
+          [ansible_facts['user_dir'], '.cargo', 'bin'] | path_join,
+          [ansible_facts['user_dir'], '.local', 'bin'] | path_join,
         ]
         + (
           ['/opt/homebrew/bin', '/usr/local/bin']
