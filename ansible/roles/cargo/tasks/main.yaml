@@ -37,3 +37,4 @@
       - cargo-binstall
       - cargo-update
   environment: "{{ dev_environment }}"
+  when: not ansible_check_mode or result_cargo_installation_check.rc == 0
