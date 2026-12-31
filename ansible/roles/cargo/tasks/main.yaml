@@ -25,9 +25,6 @@
       ansible.builtin.script:
         cmd: check-cargo.sh
       changed_when: false
-      # This command only reads configuration,
-      # so it's safe to run on dry runs.
-      check_mode: false
 
 - name: Install packages
   community.general.cargo:
