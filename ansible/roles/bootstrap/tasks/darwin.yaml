@@ -4,3 +4,11 @@
     creates: /opt/homebrew/bin/brew
   environment:
     NONINTERACTIVE: "1"
+  register: homebrew_install
+
+- name: Refresh package manager facts
+  ansible.builtin.setup:
+    gather_subset:
+      - '!all'
+      - pkg_mgr
+  when: homebrew_install.changed
