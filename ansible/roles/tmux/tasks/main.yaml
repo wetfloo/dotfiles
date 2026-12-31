@@ -20,4 +20,4 @@
         | path_join
       }}
   notify:
-    - Stop tmux server
+    - Source tmux configuration
