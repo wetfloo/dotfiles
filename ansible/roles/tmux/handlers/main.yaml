@@ -1,5 +1,6 @@
 - name: Source tmux configuration
   ansible.builtin.shell: |
-    if tmux has-session 2>/dev/null; then
+    if [ -f "$HOME/.config/tmux/tmux.conf" ] && tmux has-session 2>/dev/null; then
       tmux source-file "$HOME/.config/tmux/tmux.conf"
     fi
+  environment: "{{ dev_environment }}"
