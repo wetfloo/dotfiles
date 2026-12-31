@@ -41,9 +41,21 @@
       check_mode: false
 
     - name: Install Rust and Cargo using rustup
-      ansible.builtin.script:
-        cmd: scripts/install-cargo.sh
       when: result_cargo_installation_check.rc != 0
+      block:
+        - name: Run the installation script
+          ansible.builtin.script:
+            cmd: scripts/install-cargo.sh
+          environment:
+            SHELL: /opt/homebrew/bin/fish
+
+        - name: Verify installation result
+          ansible.builtin.script:
+            cmd: scripts/check-cargo.sh
+            changed_when: false
+            # This command only reads configuration,
+            # so it's safe to run on dry runs.
+            check_mode: false
 
     - name: Add Homebrew taps
       community.general.homebrew_tap:
