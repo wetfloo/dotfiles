@@ -6,5 +6,12 @@
 - name: Run OS-specific tasks
   ansible.builtin.include_tasks: "{{ tasks_file }}"
   vars:
-    tasks_file: "{{ role_path }}/tasks/{{ ansible_facts['system'] | trim | lower }}.yaml"
+    tasks_file: >-
+      {{
+        [
+          role_path,
+          'tasks',
+          (ansible_facts['system'] | trim | lower) ~ '.yaml',
+        ] | path_join
+      }}
   when: tasks_file is file
