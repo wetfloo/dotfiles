@@ -14,4 +14,4 @@
   community.general.homebrew_cask:
     state: present
     name: "{{ homebrew_casks }}"
-  when: "package_manager == 'homebrew' and ansible_facts['distribution'] == 'MacOSX'"
+  when: "package_manager == 'homebrew' and ansible_facts['distribution'].lower() == 'macosx'"
