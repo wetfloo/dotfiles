@@ -15,12 +15,6 @@
         NONINTERACTIVE: "1"
 
   tasks:
-    - name: Install fish shell
-      community.general.homebrew:
-        state: present
-        name:
-          - fish
-
     - name: Check global Git LFS configuration
       ansible.builtin.command: git config --global --get filter.lfs.process
       register: result_git_lfs_filter

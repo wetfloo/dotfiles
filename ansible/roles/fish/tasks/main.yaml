@@ -1,0 +1,5 @@
+- name: Install fish shell
+  ansible.builtin.package:
+    state: present
+    name:
+      - fish
