@@ -16,7 +16,7 @@ dev_environment:
         ]
         + (
           ['/opt/homebrew/bin', '/usr/local/bin']
-          if ansible_facts['system'] == 'Darwin'
+          if package_manager == 'homebrew'
           else []
         )
         + [ansible_facts['env']['PATH']]
