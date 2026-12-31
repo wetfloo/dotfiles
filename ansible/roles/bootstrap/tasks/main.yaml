@@ -4,4 +4,7 @@
     state: directory
 
 - name: Run OS-specific tasks
-  ansible.builtin.include_tasks: "{{ ansible_facts['system'] }}.yaml"
+  ansible.builtin.include_tasks: "{{ tasks_file }}"
+  vars:
+    tasks_file: "{{ role_path }}/tasks/{{ ansible_facts['system'] | trim | lower }}.yaml"
+  when: tasks_file is file
