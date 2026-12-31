@@ -10,7 +10,7 @@
   check_mode: false
 
 - name: Install Rust and Cargo using rustup
-  when: result_cargo_installation_check.rc != 0
+  when: result_cargo_installation_check.rc != 0 and not ansible_check_mode
   block:
     - name: Run the installation script
       ansible.builtin.script:
