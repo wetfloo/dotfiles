@@ -1,4 +1,4 @@
-- name: Check existing Cargo install and shell environment scripts
+- name: Check existing install and shell environment scripts
   ansible.builtin.script:
     cmd: check-cargo.sh
   register:
