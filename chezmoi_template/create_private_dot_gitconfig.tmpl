@@ -7,9 +7,13 @@
 {{ if eq .chezmoi.os "windows" }}
 [core]
 	longpaths = true
-	sshCommand = C:\\\\WINDOWS\\\\System32\\\\OpenSSH\\\\ssh.exe
+{{ with lookPath "ssh.exe" }}
+    sshCommand = {{ . | replace "\\" "/" | shellQuote | quote }}
+{{ end }}
+{{ with lookPath "ssh-keygen.exe" }}
 [gpg "ssh"]
-	program = C:\\\\WINDOWS\\\\System32\\\\OpenSSH\\\\ssh-keygen.exe
+	program = program = {{ . | replace "\\" "/" | quote }}
+{{ end }}
 [auto]
 	crlf = false
 {{ end -}}
