@@ -36,3 +36,4 @@
     name:
       - cargo-binstall
       - cargo-update
+  environment: "{{ dev_environment }}"
