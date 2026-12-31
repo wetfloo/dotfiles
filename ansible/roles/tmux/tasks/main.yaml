@@ -1,0 +1,22 @@
+- name: Install tmux
+  ansible.builtin.package:
+    state: present
+    name:
+      - tmux
+
+- name: Install TPM
+  ansible.builtin.script:
+    cmd: ../chezmoi_template/run_onchange_after_install-tpm.sh
+    creates: >-
+      {{
+        [
+          ansible_facts['user_dir'],
+          '.config',
+          'tmux',
+          'plugins',
+          'tpm'
+        ]
+        | path_join
+      }}
+  notify:
+    - Stop tmux server
