@@ -29,6 +29,20 @@
         name:
           - fish
 
+    - name: Check existing Rust Cargo install and shell environment scripts
+      ansible.builtin.shell: |
+        test -s "$HOME/.cargo/env" &&
+        test -s "$HOME/.cargo/env.fish" &&
+        . "$HOME/.cargo/env" &&
+        cargo --version
+      register:
+        result_cargo_installation_check
+      changed_when: false
+      failed_when: false
+      # This command only reads configuration,
+      # so it's safe to run on dry runs.
+      check_mode: false
+
     - name: Add Homebrew taps
       community.general.homebrew_tap:
         state: present
