@@ -10,6 +10,7 @@
 
 - name: Check global Git LFS configuration
   ansible.builtin.command: git config --global --get filter.lfs.process
+  environment: "{{ dev_environment }}"
   register: result_git_lfs_filter
   changed_when: false
   failed_when: result_git_lfs_filter.rc not in [0, 1]
@@ -19,4 +20,5 @@
 
 - name: Initialize Git LFS globally
   ansible.builtin.command: git lfs install --skip-repo
+  environment: "{{ dev_environment }}"
   when: result_git_lfs_filter.rc == 1
