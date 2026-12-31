@@ -29,7 +29,7 @@
         name:
           - fish
 
-    - name: Check existing Rust Cargo install and shell environment scripts
+    - name: Check existing Cargo install and shell environment scripts
       ansible.builtin.shell: |
         test -s "$HOME/.cargo/env" &&
         test -s "$HOME/.cargo/env.fish" &&
