@@ -11,113 +11,17 @@
       # keep-sorted end
 
 - name: Install Homebrew formulae
-  community.general.homebrew:
+  ansible.builtin.package:
     state: present
-    name:
-      # keep-sorted start
-      - ansible
-      - bat
-      - btop
-      - chezmoi
-      - cmake
-      - dos2unix
-      - dust
-      - eza
-      - fastfetch
-      - fd
-      - ffmpeg
-      - fzf
-      - gcc
-      - gh
-      - git
-      - git-delta
-      - git-lfs
-      - go
-      - golang-migrate
-      - gopls
-      - hyfetch
-      - imagemagick
-      - jq
-      - just
-      - keep-sorted
-      - kopia
-      - lazygit
-      - llvm
-      - lua-language-server
-      - mpv
-      - neovim
-      - nmap
-      - node
-      - openjdk@21
-      - openspec
-      - ripgrep
-      - rumdl
-      - sccache
-      - sevenzip
-      - shellcheck
-      - smartmontools
-      - stylua
-      - tealdeer
-      - telnet
-      - tmux
-      - tokei
-      - topgrade
-      - tree-sitter-cli
-      - typst
-      - uv
-      - wget
-      - yaml-language-server
-      - yazi
-      - yq
-      - yt-dlp
-      - zoxide
-      # keep-sorted end
+    name: >-
+      {{
+        packages_common
+        + packages_by_manager.get(package_manager, [])
+      }}
+  become: "{{ package_manager != 'homebrew' }}"
 
 - name: Install Homebrew casks
-  community.general.homebrew:
+  community.general.homebrew_cask:
     state: present
-    name:
-      # keep-sorted start
-      - aerospace
-      - android-commandlinetools
-      - android-file-transfer
-      - android-platform-tools
-      - audacity
-      - balenaetcher
-      - codex
-      - docker-desktop
-      - font-fira-sans
-      - font-iosevka
-      - font-ioskeley-mono
-      - font-ioskeley-mono-term-nerd-font
-      - font-monocraft
-      - font-source-code-pro
-      - font-source-serif-4
-      - font-symbols-only-nerd-font
-      - foobar2000
-      - ghostty
-      - gimp
-      - hammerspoon
-      - handbrake-app
-      - iina
-      - keepassxc
-      - krita
-      - linearmouse
-      - localsend
-      - lulu
-      - monitorcontrol
-      - neardrop
-      - neovide-app
-      - netnewswire
-      - obs
-      - obsidian
-      - ollama-app
-      - openmtp
-      - pearcleaner
-      - powerflow
-      - rustdesk
-      - syncthing-app
-      - utm
-      - vlc
-      - xld
-      # keep-sorted end
+    name: "{{ homebrew_casks }}"
+  when: "package_manager == 'homebrew' and ansible_facts['distribution'] == 'MacOSX'"
