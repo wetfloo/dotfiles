@@ -43,6 +43,10 @@
       # so it's safe to run on dry runs.
       check_mode: false
 
+    - name: Install Rust and Cargo using rustup
+      ansible.builtin.script:
+        cmd: scripts/install-cargo.sh
+
     - name: Add Homebrew taps
       community.general.homebrew_tap:
         state: present
