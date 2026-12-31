@@ -12,11 +12,11 @@
 - name: Install Rust and Cargo using rustup
   when: result_cargo_installation_check.rc != 0
   block:
+    # rustup should be able to auto-detect fish shell through PATH
+    # and create the environment file automatically
     - name: Run the installation script
       ansible.builtin.script:
         cmd: install-cargo.sh
-      environment:
-        SHELL: /opt/homebrew/bin/fish
 
     - name: Verify installation result
       ansible.builtin.script:
