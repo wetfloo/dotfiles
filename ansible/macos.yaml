@@ -23,6 +23,12 @@
           }}
         state: directory
 
+    - name: Install fish shell
+      community.general.homebrew:
+        state: present
+        name:
+          - fish
+
     - name: Add Homebrew taps
       community.general.homebrew_tap:
         state: present
@@ -51,7 +57,6 @@
           - fastfetch
           - fd
           - ffmpeg
-          - fish
           - fzf
           - gcc
           - gh
