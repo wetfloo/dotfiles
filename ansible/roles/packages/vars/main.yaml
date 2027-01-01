@@ -3,19 +3,15 @@ packages:
     # keep-sorted start
     - ansible
     - bat
-    - btop
     - chezmoi
     - cmake
     - dos2unix
-    - dust
-    - eza
     - fastfetch
     - ffmpeg
     - fzf
     - gcc
     - gh
     - git
-    - git-delta
     - git-lfs
     - go
     - golang-migrate
@@ -38,12 +34,10 @@ packages:
     - sccache
     - sevenzip
     - shellcheck
-    - smartmontools
     - stylua
     - tealdeer
     - telnet
     - tmux
-    - tokei
     - topgrade
     - tree-sitter-cli
     - typst
@@ -53,8 +47,24 @@ packages:
     - yazi
     - yq
     - yt-dlp
-    - zoxide
     # keep-sorted end
+
+    # keep-sorted start
+    - name: btop
+      optional: true
+    - name: dust
+      optional: true
+    - name: eza
+      optional: true
+    - name: git-delta
+      optional: true
+    - name: smartmontools
+      optional: true
+    - name: tokei
+      optional: true
+    - name: zoxide
+      optional: true
+  # keep-sorted start
 
   homebrew:
     # keep-sorted start
@@ -79,9 +89,9 @@ addons:
   homebrew_taps:
     # keep-sorted start
     - felixkratz/formulae # sketchybar
-    - grishka/grishka     # neardrop
-    - lzt1008/powerflow   # powerflow
-    - nikitabobko/tap     # aerospace
+    - grishka/grishka # neardrop
+    - lzt1008/powerflow # powerflow
+    - nikitabobko/tap # aerospace
     # keep-sorted end
 
   homebrew_casks:
