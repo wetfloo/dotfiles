@@ -20,16 +20,9 @@
       environment: "{{ dev_environment }}"
       changed_when: false
   rescue:
-    - name: Download the chezmoi installer
-      ansible.builtin.uri:
-        url: https://get.chezmoi.io/lb
-        return_content: true
-      register: chezmoi_installer
-
-    - name: Install chezmoi in ~/.local/bin
-      ansible.builtin.command:
-        cmd: sh -s -- -b "{{ ansible_facts['user_dir'] }}/.local/bin"
-        stdin: "{{ chezmoi_installer.content }}"
+    - name: Install chezmoi from its website
+      ansible.builtin.script:
+        cmd: install-chezmoi.sh
       environment: "{{ dev_environment }}"
 
 - name: Set up dotfiles
