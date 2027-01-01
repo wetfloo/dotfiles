@@ -3,56 +3,28 @@ packages:
     # keep-sorted start
     - ansible
     - bat
-    - chezmoi
     - cmake
     - dos2unix
-    - fastfetch
-    - ffmpeg
     - fzf
     - gcc
-    - gh
     - git
     - git-lfs
-    - go
-    - golang-migrate
     - gopls
     - hyfetch
-    - imagemagick
     - jq
     - just
-    - keep-sorted
-    - kopia
-    - lazygit
-    - lua-language-server
     - mpv
     - neovim
     - nmap
-    - node
-    - openspec
     - ripgrep
-    - rumdl
     - sccache
-    - sevenzip
-    - shellcheck
-    - stylua
-    - tealdeer
-    - telnet
     - tmux
-    - topgrade
     - tree-sitter-cli
-    - typst
-    - uv
-    - wget
-    - yaml-language-server
-    - yazi
-    - yq
     - yt-dlp
     # keep-sorted end
 
     # keep-sorted start
     - name: btop
-      optional: true
-    - name: dust
       optional: true
     - name: eza
       optional: true
@@ -64,26 +36,128 @@ packages:
       optional: true
     - name: zoxide
       optional: true
-  # keep-sorted start
-
-  homebrew:
-    # keep-sorted start
-    - fd
-    - llvm
-    - openjdk@21
     # keep-sorted end
 
   apt:
     # keep-sorted start
+    - 7zip
     - build-essential
     - fd-find
+    - ffmpeg
+    - gh
+    - golang-go
+    - imagemagick
+    - inetutils-telnet
+    - nodejs
+    - shellcheck
+    - tealdeer
+    - wget
     # keep-sorted end
+
+    # Ubuntu 24.04 lacks these packages.
+    # keep-sorted start
+    - name: du-dust
+      optional: true
+    - name: fastfetch
+      optional: true
+    - name: lazygit
+      optional: true
+    # keep-sorted end
+
+  dnf: &dnf
+    # keep-sorted start
+    - 7zip
+    - ImageMagick
+    - ShellCheck
+    - chezmoi
+    - fastfetch
+    - fd-find
+    - ffmpeg-free
+    - gh
+    - golang
+    - lazygit
+    - migrate
+    - nodejs
+    - telnet
+    - uv
+    - wget2-wget
+    - yq
+    # keep-sorted end
+
+    # keep-sorted start
+    - name: du-dust
+      optional: true
+    - name: tealdeer
+      optional: true
+    # keep-sorted end
+
+  dnf5: *dnf
+
+  homebrew:
+    # keep-sorted start
+    - chezmoi
+    - fastfetch
+    - fd
+    - ffmpeg
+    - gh
+    - go
+    - golang-migrate
+    - imagemagick
+    - keep-sorted
+    - kopia
+    - lazygit
+    - llvm
+    - lua-language-server
+    - node
+    - openjdk@21
+    - openspec
+    - rumdl
+    - sevenzip
+    - shellcheck
+    - stylua
+    - tealdeer
+    - telnet
+    - topgrade
+    - typst
+    - uv
+    - wget
+    - yaml-language-server
+    - yazi
+    - yq
+    # keep-sorted end
+
+    - name: dust
+      optional: true
 
   pacman:
     # keep-sorted start
+    - 7zip
     - base-devel
+    - chezmoi
+    - fastfetch
     - fd
+    - ffmpeg
+    - github-cli
+    - go
+    - go-yq
+    - imagemagick
+    - inetutils
+    - lazygit
+    - lua-language-server
+    - nodejs
+    - rumdl
+    - shellcheck
+    - stylua
+    - tealdeer
+    - typst
+    - uv
+    - wget
+    - yaml-language-server
+    - yazi
     # keep-sorted end
+
+    - name: dust
+      optional: true
 
 addons:
   homebrew_taps:
@@ -101,9 +175,9 @@ addons:
     - android-file-transfer
     - android-platform-tools
     - audacity
-    - balenaetcher
     - codex
     - docker-desktop
+    - etcher
     - font-fira-sans
     - font-iosevka
     - font-ioskeley-mono
@@ -137,5 +211,5 @@ addons:
     - syncthing-app
     - utm
     - vlc
-    - xld
+    # - xld  # Disabled by Homebrew.
     # keep-sorted end
