@@ -3,11 +3,14 @@ packages:
     # keep-sorted start
     - ansible
     - bat
+    - btop
     - cmake
     - dos2unix
+    - eza
     - fzf
     - gcc
     - git
+    - git-delta
     - git-lfs
     - gopls
     - hyfetch
@@ -18,24 +21,11 @@ packages:
     - nmap
     - ripgrep
     - sccache
+    - smartmontools
     - tmux
     - tree-sitter-cli
     - yt-dlp
-    # keep-sorted end
-
-    # keep-sorted start
-    - name: btop
-      optional: true
-    - name: eza
-      optional: true
-    - name: git-delta
-      optional: true
-    - name: smartmontools
-      optional: true
-    - name: tokei
-      optional: true
-    - name: zoxide
-      optional: true
+    - zoxide
     # keep-sorted end
 
   apt:
@@ -54,13 +44,14 @@ packages:
     - wget
     # keep-sorted end
 
-    # Ubuntu 24.04 lacks these packages.
     # keep-sorted start
     - name: du-dust
       optional: true
     - name: fastfetch
       optional: true
     - name: lazygit
+      optional: true
+    - name: tokei
       optional: true
     # keep-sorted end
 
@@ -70,6 +61,7 @@ packages:
     - ImageMagick
     - ShellCheck
     - chezmoi
+    - du-dust
     - fastfetch
     - fd-find
     - ffmpeg-free
@@ -79,23 +71,21 @@ packages:
     - migrate
     - nodejs
     - telnet
+    - tokei
     - uv
     - wget2-wget
     - yq
     # keep-sorted end
 
-    # keep-sorted start
-    - name: du-dust
-      optional: true
     - name: tealdeer
       optional: true
-    # keep-sorted end
 
   dnf5: *dnf
 
   homebrew:
     # keep-sorted start
     - chezmoi
+    - dust
     - fastfetch
     - fd
     - ffmpeg
@@ -117,6 +107,7 @@ packages:
     - stylua
     - tealdeer
     - telnet
+    - tokei
     - topgrade
     - typst
     - uv
@@ -126,14 +117,12 @@ packages:
     - yq
     # keep-sorted end
 
-    - name: dust
-      optional: true
-
   pacman:
     # keep-sorted start
     - 7zip
     - base-devel
     - chezmoi
+    - dust
     - fastfetch
     - fd
     - ffmpeg
@@ -149,15 +138,13 @@ packages:
     - shellcheck
     - stylua
     - tealdeer
+    - tokei
     - typst
     - uv
     - wget
     - yaml-language-server
     - yazi
     # keep-sorted end
-
-    - name: dust
-      optional: true
 
 addons:
   homebrew_taps:
@@ -211,5 +198,4 @@ addons:
     - syncthing-app
     - utm
     - vlc
-    # - xld  # Disabled by Homebrew.
     # keep-sorted end
