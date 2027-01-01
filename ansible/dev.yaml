@@ -1,5 +1,17 @@
 - name: Set up development environment
-  hosts: "{{ target_hosts | default('localhost') }}"
+  # `groups['all`]` contains all hosts from an inventory,
+  # including the ones from `ungrouped` group.
+  #
+  # If no inventory was passed, and `target_hosts` wasn't set
+  # default to `localhost`.
+  hosts: >-
+    {{
+      target_hosts |
+      default(
+        'all' if groups['all']
+        else 'localhost'
+      )
+    }}
   gather_facts: true
   roles:
     - bootstrap
