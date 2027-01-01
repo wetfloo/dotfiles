@@ -1,5 +1,5 @@
 - name: Set up development environment
-  hosts: localhost
+  hosts: "{{ target_hosts | default('localhost') }}"
   gather_facts: true
   roles:
     - bootstrap
