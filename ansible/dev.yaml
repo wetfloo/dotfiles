@@ -4,6 +4,15 @@
   #
   # If no inventory was passed, and `target_hosts` wasn't set
   # default to `localhost`.
+  #
+  # If you're gonna use `localhost` as one of your managed nodes,
+  # use this form:
+  #
+  # ```
+  # ansible-playbook ansible/dev.yaml \
+  #   -i 'server1,server2,' \
+  #   -e 'target_hosts=all,localhost'
+  # ```
   hosts: >-
     {{
       target_hosts |
