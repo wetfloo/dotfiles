@@ -16,8 +16,9 @@
     state: present
     name: "{{ item.name | default(item) }}"
   become: "{{ package_manager != 'homebrew' }}"
-  loop: "{{ packages.common }}"
-  ignore_errors: "{{ item.optional | default(false) }}"
+  loop: "{{ packages.common + packages.get(package_manager, []) }}"
+  register: install_result
+  failed_when: install_result is failed and not (item.optional | default(false))
 
 - name: Run other package-manager-specific tasks
   ansible.builtin.include_tasks: "{{ tasks_file }}"
