@@ -1,62 +1,62 @@
-packages_common:
-  # keep-sorted start
-  - ansible
-  - bat
-  - btop
-  - chezmoi
-  - cmake
-  - dos2unix
-  - dust
-  - eza
-  - fastfetch
-  - ffmpeg
-  - fzf
-  - gcc
-  - gh
-  - git
-  - git
-  - git-delta
-  - git-lfs
-  - go
-  - golang-migrate
-  - gopls
-  - hyfetch
-  - imagemagick
-  - jq
-  - just
-  - keep-sorted
-  - kopia
-  - lazygit
-  - lua-language-server
-  - mpv
-  - neovim
-  - nmap
-  - node
-  - openspec
-  - ripgrep
-  - rumdl
-  - sccache
-  - sevenzip
-  - shellcheck
-  - smartmontools
-  - stylua
-  - tealdeer
-  - telnet
-  - tmux
-  - tokei
-  - topgrade
-  - tree-sitter-cli
-  - typst
-  - uv
-  - wget
-  - yaml-language-server
-  - yazi
-  - yq
-  - yt-dlp
-  - zoxide
-  # keep-sorted end
+packages:
+  common:
+    # keep-sorted start
+    - ansible
+    - bat
+    - btop
+    - chezmoi
+    - cmake
+    - dos2unix
+    - dust
+    - eza
+    - fastfetch
+    - ffmpeg
+    - fzf
+    - gcc
+    - gh
+    - git
+    - git
+    - git-delta
+    - git-lfs
+    - go
+    - golang-migrate
+    - gopls
+    - hyfetch
+    - imagemagick
+    - jq
+    - just
+    - keep-sorted
+    - kopia
+    - lazygit
+    - lua-language-server
+    - mpv
+    - neovim
+    - nmap
+    - node
+    - openspec
+    - ripgrep
+    - rumdl
+    - sccache
+    - sevenzip
+    - shellcheck
+    - smartmontools
+    - stylua
+    - tealdeer
+    - telnet
+    - tmux
+    - tokei
+    - topgrade
+    - tree-sitter-cli
+    - typst
+    - uv
+    - wget
+    - yaml-language-server
+    - yazi
+    - yq
+    - yt-dlp
+    - zoxide
+    # keep-sorted end
 
-packages_by_manager:
   homebrew:
     # keep-sorted start
     - fd
@@ -76,7 +76,8 @@ packages_by_manager:
     - fd
     # keep-sorted end
 
-homebrew_taps:
+addons:
+  homebrew_taps:
     # keep-sorted start
     - felixkratz/formulae # sketchybar
     - grishka/grishka     # neardrop
@@ -84,48 +85,48 @@ homebrew_taps:
     - nikitabobko/tap     # aerospace
     # keep-sorted end
 
-homebrew_casks:
-  # keep-sorted start
-  - aerospace
-  - android-commandlinetools
-  - android-file-transfer
-  - android-platform-tools
-  - audacity
-  - balenaetcher
-  - codex
-  - docker-desktop
-  - font-fira-sans
-  - font-iosevka
-  - font-ioskeley-mono
-  - font-ioskeley-mono-term-nerd-font
-  - font-monocraft
-  - font-source-code-pro
-  - font-source-serif-4
-  - font-symbols-only-nerd-font
-  - foobar2000
-  - ghostty
-  - gimp
-  - hammerspoon
-  - handbrake-app
-  - iina
-  - keepassxc
-  - krita
-  - linearmouse
-  - localsend
-  - lulu
-  - monitorcontrol
-  - neardrop
-  - neovide-app
-  - netnewswire
-  - obs
-  - obsidian
-  - ollama-app
-  - openmtp
-  - pearcleaner
-  - powerflow
-  - rustdesk
-  - syncthing-app
-  - utm
-  - vlc
-  - xld
-  # keep-sorted end
+  homebrew_casks:
+    # keep-sorted start
+    - aerospace
+    - android-commandlinetools
+    - android-file-transfer
+    - android-platform-tools
+    - audacity
+    - balenaetcher
+    - codex
+    - docker-desktop
+    - font-fira-sans
+    - font-iosevka
+    - font-ioskeley-mono
+    - font-ioskeley-mono-term-nerd-font
+    - font-monocraft
+    - font-source-code-pro
+    - font-source-serif-4
+    - font-symbols-only-nerd-font
+    - foobar2000
+    - ghostty
+    - gimp
+    - hammerspoon
+    - handbrake-app
+    - iina
+    - keepassxc
+    - krita
+    - linearmouse
+    - localsend
+    - lulu
+    - monitorcontrol
+    - neardrop
+    - neovide-app
+    - netnewswire
+    - obs
+    - obsidian
+    - ollama-app
+    - openmtp
+    - pearcleaner
+    - powerflow
+    - rustdesk
+    - syncthing-app
+    - utm
+    - vlc
+    - xld
+    # keep-sorted end

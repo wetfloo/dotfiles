@@ -11,15 +11,13 @@
       }}
   when: tasks_file is file
 
-- name: Install common packages
+- name: Install packages
   ansible.builtin.package:
     state: present
-    name: >-
-      {{
-        packages_common
-        + packages_by_manager.get(package_manager, [])
-      }}
+    name: "{{ item.name | default(item) }}"
   become: "{{ package_manager != 'homebrew' }}"
+  loop: "{{ packages.common }}"
+  ignore_errors: "{{ item.optional | default(false) }}"
 
 - name: Run other package-manager-specific tasks
   ansible.builtin.include_tasks: "{{ tasks_file }}"
