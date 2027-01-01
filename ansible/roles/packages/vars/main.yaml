@@ -15,7 +15,6 @@ packages:
     - gcc
     - gh
     - git
-    - git
     - git-delta
     - git-lfs
     - go
