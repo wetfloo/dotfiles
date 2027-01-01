@@ -138,55 +138,56 @@ packages:
     # keep-sorted end
 
 addons:
-  homebrew_taps:
-    # keep-sorted start
-    - felixkratz/formulae # sketchybar
-    - grishka/grishka # neardrop
-    - lzt1008/powerflow # powerflow
-    - nikitabobko/tap # aerospace
-    # keep-sorted end
+  homebrew:
+    taps:
+      # keep-sorted start
+      - felixkratz/formulae # sketchybar
+      - grishka/grishka     # neardrop
+      - lzt1008/powerflow   # powerflow
+      - nikitabobko/tap     # aerospace
+      # keep-sorted end
 
-  homebrew_casks:
-    # keep-sorted start
-    - aerospace
-    - android-commandlinetools
-    - android-file-transfer
-    - android-platform-tools
-    - audacity
-    - codex
-    - docker-desktop
-    - etcher
-    - font-fira-sans
-    - font-iosevka
-    - font-ioskeley-mono
-    - font-ioskeley-mono-term-nerd-font
-    - font-monocraft
-    - font-source-code-pro
-    - font-source-serif-4
-    - font-symbols-only-nerd-font
-    - foobar2000
-    - ghostty
-    - gimp
-    - hammerspoon
-    - handbrake-app
-    - iina
-    - keepassxc
-    - krita
-    - linearmouse
-    - localsend
-    - lulu
-    - monitorcontrol
-    - neardrop
-    - neovide-app
-    - netnewswire
-    - obs
-    - obsidian
-    - ollama-app
-    - openmtp
-    - pearcleaner
-    - powerflow
-    - rustdesk
-    - syncthing-app
-    - utm
-    - vlc
-    # keep-sorted end
+    casks:
+      # keep-sorted start
+      - aerospace
+      - android-commandlinetools
+      - android-file-transfer
+      - android-platform-tools
+      - audacity
+      - codex
+      - docker-desktop
+      - etcher
+      - font-fira-sans
+      - font-iosevka
+      - font-ioskeley-mono
+      - font-ioskeley-mono-term-nerd-font
+      - font-monocraft
+      - font-source-code-pro
+      - font-source-serif-4
+      - font-symbols-only-nerd-font
+      - foobar2000
+      - ghostty
+      - gimp
+      - hammerspoon
+      - handbrake-app
+      - iina
+      - keepassxc
+      - krita
+      - linearmouse
+      - localsend
+      - lulu
+      - monitorcontrol
+      - neardrop
+      - neovide-app
+      - netnewswire
+      - obs
+      - obsidian
+      - ollama-app
+      - openmtp
+      - pearcleaner
+      - powerflow
+      - rustdesk
+      - syncthing-app
+      - utm
+      - vlc
+      # keep-sorted end

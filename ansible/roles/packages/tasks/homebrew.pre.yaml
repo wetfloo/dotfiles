@@ -2,4 +2,4 @@
   community.general.homebrew_tap:
     state: present
     trust: true
-    name: "{{ addons.homebrew_taps }}"
+    name: "{{ addons.homebrew.taps }}"

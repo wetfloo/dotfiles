@@ -1,5 +1,5 @@
 - name: Install Homebrew casks
   community.general.homebrew_cask:
     state: present
-    name: "{{ addons.homebrew_casks }}"
+    name: "{{ addons.homebrew.casks }}"
   when: "package_manager == 'homebrew' and (ansible_facts['distribution'] | lower) == 'macosx'"
