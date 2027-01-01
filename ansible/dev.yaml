@@ -4,5 +4,6 @@
   roles:
     - bootstrap
     - packages
+    - dotfiles
     - cargo
     - tmux
