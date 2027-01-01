@@ -1,15 +1,19 @@
 [include]
 	path = {{ joinPath .chezmoi.workingTree "config" "git" "gitconfig_global" }}
 [user]
-	name = wetfloo
-	email = frozenyonder@gmail.com
-	signingKey = ~/.ssh/id_ed25519.pub
+	name = {{ .gitName }}
+	email = {{ .gitEmail }}
+	signingKey = key::{{ include (joinPath .chezmoi.workingTree "config" "ssh" "id_ed25519.pub") | trim }}
 {{ if eq .chezmoi.os "windows" }}
 [core]
 	longpaths = true
-	sshCommand = C:\\\\WINDOWS\\\\System32\\\\OpenSSH\\\\ssh.exe
+{{ with lookPath "ssh.exe" }}
+    sshCommand = {{ . | replace "\\" "/" | shellQuote | quote }}
+{{ end }}
+{{ with lookPath "ssh-keygen.exe" }}
 [gpg "ssh"]
-	program = C:\\\\WINDOWS\\\\System32\\\\OpenSSH\\\\ssh-keygen.exe
+	program = program = {{ . | replace "\\" "/" | quote }}
+{{ end }}
 [auto]
 	crlf = false
 {{ end -}}
