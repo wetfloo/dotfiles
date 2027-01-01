@@ -80,9 +80,6 @@ packages:
     - wget
     # keep-sorted end
 
-    - name: du-dust
-      optional: true
-
   dnf: &dnf
     # keep-sorted start
     - 7zip
