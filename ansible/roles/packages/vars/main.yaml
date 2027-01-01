@@ -28,6 +28,43 @@ packages:
     - zoxide
     # keep-sorted end
 
+    # keep-sorted start
+    - name: chezmoi
+      optional: true
+    - name: fastfetch
+      optional: true
+    - name: keep-sorted
+      optional: true
+    - name: kopia
+      optional: true
+    - name: lazygit
+      optional: true
+    - name: llvm
+      optional: true
+    - name: lua-language-server
+      optional: true
+    - name: openspec
+      optional: true
+    - name: rumdl
+      optional: true
+    - name: stylua
+      optional: true
+    - name: tealdeer
+      optional: true
+    - name: tokei
+      optional: true
+    - name: topgrade
+      optional: true
+    - name: typst
+      optional: true
+    - name: uv
+      optional: true
+    - name: yaml-language-server
+      optional: true
+    - name: yazi
+      optional: true
+    # keep-sorted end
+
   apt:
     # keep-sorted start
     - 7zip
@@ -40,80 +77,46 @@ packages:
     - inetutils-telnet
     - nodejs
     - shellcheck
-    - tealdeer
     - wget
     # keep-sorted end
 
-    # keep-sorted start
     - name: du-dust
       optional: true
-    - name: fastfetch
-      optional: true
-    - name: lazygit
-      optional: true
-    - name: tokei
-      optional: true
-    # keep-sorted end
 
   dnf: &dnf
     # keep-sorted start
     - 7zip
     - ImageMagick
     - ShellCheck
-    - chezmoi
     - du-dust
-    - fastfetch
     - fd-find
     - ffmpeg-free
     - gh
     - golang
-    - lazygit
     - migrate
     - nodejs
     - telnet
-    - tokei
-    - uv
     - wget2-wget
     - yq
     # keep-sorted end
-
-    - name: tealdeer
-      optional: true
 
   dnf5: *dnf
 
   homebrew:
     # keep-sorted start
-    - chezmoi
     - dust
-    - fastfetch
     - fd
     - ffmpeg
     - gh
     - go
     - golang-migrate
     - imagemagick
-    - keep-sorted
-    - kopia
-    - lazygit
-    - llvm
-    - lua-language-server
     - node
     - openjdk@21
-    - openspec
-    - rumdl
     - sevenzip
     - shellcheck
-    - stylua
-    - tealdeer
     - telnet
-    - tokei
-    - topgrade
-    - typst
-    - uv
     - wget
-    - yaml-language-server
-    - yazi
     - yq
     # keep-sorted end
 
@@ -121,9 +124,7 @@ packages:
     # keep-sorted start
     - 7zip
     - base-devel
-    - chezmoi
     - dust
-    - fastfetch
     - fd
     - ffmpeg
     - github-cli
@@ -131,19 +132,9 @@ packages:
     - go-yq
     - imagemagick
     - inetutils
-    - lazygit
-    - lua-language-server
     - nodejs
-    - rumdl
     - shellcheck
-    - stylua
-    - tealdeer
-    - tokei
-    - typst
-    - uv
     - wget
-    - yaml-language-server
-    - yazi
     # keep-sorted end
 
 addons:
