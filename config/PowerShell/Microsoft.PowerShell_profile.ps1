@@ -18,4 +18,6 @@ if ($IsWindows -and [Environment]::GetEnvironmentVariable('POWERSHELL_TELEMETRY_
 	[Environment]::SetEnvironmentVariable('POWERSHELL_TELEMETRY_OPTOUT', '1', 'User')
 }
 
+"test" | gpg --local-user (git config user.signingkey) --clearsign | Out-Null
+
 Invoke-Expression (& { (zoxide init powershell | Out-String) })
