@@ -29,6 +29,8 @@ Library
 {{ if eq .chezmoi.os "windows" }}
 #keep-sorted start
 *.sh
+.bash_profile
+.bashrc
 .config/bat
 .config/btop
 .config/fish
@@ -44,5 +46,8 @@ Library
 .config/topgrade.toml
 .config/yazi
 .gnupg
+.zprofile
+.zshenv
+.zshrc
 #keep-sorted end
 {{ end }}
