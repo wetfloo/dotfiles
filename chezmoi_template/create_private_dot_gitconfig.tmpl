@@ -6,9 +6,9 @@
 	signingKey = 9E46F5D906EBA88C1951FB75D167CD793D9C3790
 [gpg]
 	format = openpgp
-{{- with and (eq .chezmoi.os "windows") (lookPath "gpg.exe") }}
+{{- with and (eq .chezmoi.os "windows") (lookPath "gpg.exe") -}}
 	program = {{ . | replace "\\" "/" | quote }}
-{{- end }}
+{{- end -}}
 [core]
 	excludesFile = {{ joinPath .chezmoi.workingTree "config" "git" "gitignore_global" | replace "\\" "/" | quote }}
 {{- if eq .chezmoi.os "windows" }}
@@ -16,10 +16,10 @@
 {{- with lookPath "ssh.exe" }}
 	sshCommand = {{ . | replace "\\" "/" | shellQuote | quote }}
 {{ end -}}
-{{- with lookPath "ssh-keygen.exe" }}
+{{- with lookPath "ssh-keygen.exe" -}}
 [gpg "ssh"]
 	program = program = {{ . | replace "\\" "/" | quote }}
-{{ end -}}
+{{- end -}}
 [auto]
 	crlf = false
-{{ end -}}
+{{- end -}}
