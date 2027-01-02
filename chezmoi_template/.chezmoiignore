@@ -43,5 +43,6 @@ Library
 .config/tmux
 .config/topgrade.toml
 .config/yazi
+.gnupg
 #keep-sorted end
 {{ end }}
