@@ -14,7 +14,7 @@
 {{- if eq .chezmoi.os "windows" }}
 	longpaths = true
 {{ with lookPath "ssh.exe" }}
-    sshCommand = {{ . | replace "\\" "/" | shellQuote | quote }}
+	sshCommand = {{ . | replace "\\" "/" | shellQuote | quote }}
 {{ end }}
 {{ with lookPath "ssh-keygen.exe" }}
 [gpg "ssh"]
