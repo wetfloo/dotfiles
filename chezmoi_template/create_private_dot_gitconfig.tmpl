@@ -13,7 +13,7 @@
 	excludesFile = {{ joinPath .chezmoi.workingTree "config" "git" "gitignore_global" | replace "\\" "/" | quote }}
 {{- if eq .chezmoi.os "windows" }}
 	longpaths = true
-{{ with lookPath "ssh.exe" }}
+{{- with lookPath "ssh.exe" }}
 	sshCommand = {{ . | replace "\\" "/" | shellQuote | quote }}
 {{ end }}
 {{ with lookPath "ssh-keygen.exe" }}
