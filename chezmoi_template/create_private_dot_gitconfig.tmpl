@@ -16,10 +16,10 @@
 {{- with lookPath "ssh.exe" }}
 	sshCommand = {{ . | replace "\\" "/" | shellQuote | quote }}
 {{ end }}
-{{ with lookPath "ssh-keygen.exe" }}
+{{- with lookPath "ssh-keygen.exe" }}
 [gpg "ssh"]
 	program = program = {{ . | replace "\\" "/" | quote }}
-{{ end }}
+{{ end -}}
 [auto]
 	crlf = false
 {{ end -}}
