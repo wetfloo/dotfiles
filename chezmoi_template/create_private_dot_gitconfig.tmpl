@@ -7,6 +7,9 @@
 [gpg]
 	format = openpgp
 {{ if eq .chezmoi.os "windows" }}
+{{- with lookPath "gpg.exe" }}
+	program = {{ . | replace "\\" "/" | quote }}
+{{- end }}
 [core]
 	longpaths = true
 {{ with lookPath "ssh.exe" }}
