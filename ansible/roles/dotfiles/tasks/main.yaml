@@ -1,0 +1,68 @@
+- name: Check for chezmoi
+  ansible.builtin.command: chezmoi --version
+  environment: "{{ dev_environment }}"
+  register: chezmoi_check
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+- name: Install missing chezmoi
+  when: chezmoi_check.rc != 0 and not ansible_check_mode
+  block:
+    - name: Install chezmoi with the package manager
+      ansible.builtin.package:
+        name: chezmoi
+        state: present
+      become: "{{ package_manager != 'homebrew' }}"
+
+    - name: Verify the packaged chezmoi is on PATH
+      ansible.builtin.command: chezmoi --version
+      environment: "{{ dev_environment }}"
+      changed_when: false
+  rescue:
+    - name: Install chezmoi from its website
+      ansible.builtin.script:
+        cmd: install-chezmoi.sh
+      environment: "{{ dev_environment }}"
+
+- name: Set up dotfiles
+  vars:
+    dotfiles_dir: >-
+      {{
+        [
+          projects_user_dir,
+          'dotfiles',
+        ] | path_join
+      }}
+  environment: "{{ dev_environment }}"
+  block:
+    - name: Clone dotfiles
+      ansible.builtin.git:
+        repo: https://github.com/wetfloo/dotfiles.git
+        dest: "{{ dotfiles_dir }}"
+        update: false
+
+    - name: Initialize chezmoi from the repository config template
+      ansible.builtin.command:
+        cmd: chezmoi init --source "{{ dotfiles_dir }}"
+        creates: >-
+          {{
+            [
+              config_home,
+              'chezmoi',
+              'chezmoi.*',
+            ] | path_join
+          }}
+      vars:
+        config_home: >-
+          {{
+            ansible_facts['env']['XDG_CONFIG_HOME'] | default(
+              [ansible_facts['user_dir'], '.config'] | path_join,
+              true
+            )
+          }}
+
+    - name: Apply dotfiles
+      ansible.builtin.command: chezmoi apply --source "{{ dotfiles_dir }}" --no-tty --verbose
+      register: chezmoi_apply
+      changed_when: chezmoi_apply.stdout != ''

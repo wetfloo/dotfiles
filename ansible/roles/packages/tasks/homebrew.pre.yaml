@@ -1,0 +1,5 @@
+- name: Add Homebrew taps
+  community.general.homebrew_tap:
+    state: present
+    trust: true
+    name: "{{ addons.homebrew.taps }}"

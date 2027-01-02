@@ -1,0 +1,37 @@
+- name: Check existing install and shell environment scripts
+  ansible.builtin.script:
+    cmd: check-cargo.sh
+  register:
+    result_cargo_installation_check
+  changed_when: false
+  failed_when: false
+  # This command only reads configuration,
+  # so it's safe to run on dry runs.
+  check_mode: false
+
+- name: Install Rust and Cargo using rustup
+  when: result_cargo_installation_check.rc != 0 and not ansible_check_mode
+  block:
+    - name: Run the installation script
+      ansible.builtin.script:
+        cmd: install-cargo.sh
+      # rustup should be able to auto-detect fish shell through PATH
+      # and create the environment file automatically.
+      #
+      # We give it the desired environment containing that PATH.
+      environment: "{{ dev_environment }}"
+
+    - name: Verify installation result
+      ansible.builtin.script:
+        cmd: check-cargo.sh
+      changed_when: false
+
+- name: Install packages
+  community.general.cargo:
+    state: present
+    locked: true
+    name:
+      - cargo-binstall
+      - cargo-update
+  environment: "{{ dev_environment }}"
+  when: not ansible_check_mode or result_cargo_installation_check.rc == 0

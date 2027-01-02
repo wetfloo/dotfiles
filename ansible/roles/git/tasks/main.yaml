@@ -1,0 +1,24 @@
+- name: Install Git and Git LFS
+  ansible.builtin.package:
+    state: present
+    name:
+      # keep-sorted start
+      - git
+      - git-lfs
+      # keep-sorted end
+  become: "{{ package_manager != 'homebrew' }}"
+
+- name: Check global Git LFS configuration
+  ansible.builtin.command: git config --global --get filter.lfs.process
+  environment: "{{ dev_environment }}"
+  register: result_git_lfs_filter
+  changed_when: false
+  failed_when: result_git_lfs_filter.rc not in [0, 1]
+  # This command only reads configuration,
+  # so it's safe to run on dry runs.
+  check_mode: false
+
+- name: Initialize Git LFS globally
+  ansible.builtin.command: git lfs install --skip-repo
+  environment: "{{ dev_environment }}"
+  when: result_git_lfs_filter.rc == 1

@@ -1,0 +1,190 @@
+packages:
+  common:
+    # keep-sorted start
+    - ansible
+    - bat
+    - btop
+    - cmake
+    - dos2unix
+    - eza
+    - fzf
+    - gcc
+    - git
+    - git-delta
+    - git-lfs
+    - gopls
+    - hyfetch
+    - jq
+    - just
+    - mpv
+    - neovim
+    - nmap
+    - ripgrep
+    - sccache
+    - smartmontools
+    - tmux
+    - tree-sitter-cli
+    - yt-dlp
+    - zoxide
+    # keep-sorted end
+
+    # keep-sorted start
+    - name: chezmoi
+      optional: true
+    - name: fastfetch
+      optional: true
+    - name: keep-sorted
+      optional: true
+    - name: kopia
+      optional: true
+    - name: lazygit
+      optional: true
+    - name: llvm
+      optional: true
+    - name: lua-language-server
+      optional: true
+    - name: openspec
+      optional: true
+    - name: rumdl
+      optional: true
+    - name: stylua
+      optional: true
+    - name: tealdeer
+      optional: true
+    - name: tokei
+      optional: true
+    - name: topgrade
+      optional: true
+    - name: typst
+      optional: true
+    - name: uv
+      optional: true
+    - name: yaml-language-server
+      optional: true
+    - name: yazi
+      optional: true
+    # keep-sorted end
+
+  apt:
+    # keep-sorted start
+    - 7zip
+    - build-essential
+    - fd-find
+    - ffmpeg
+    - gh
+    - golang-go
+    - imagemagick
+    - inetutils-telnet
+    - nodejs
+    - shellcheck
+    - wget
+    # keep-sorted end
+
+  dnf: &dnf
+    # keep-sorted start
+    - 7zip
+    - ImageMagick
+    - ShellCheck
+    - du-dust
+    - fd-find
+    - ffmpeg-free
+    - gh
+    - golang
+    - migrate
+    - nodejs
+    - telnet
+    - wget2-wget
+    - yq
+    # keep-sorted end
+
+  dnf5: *dnf
+
+  homebrew:
+    # keep-sorted start
+    - dust
+    - fd
+    - ffmpeg
+    - gh
+    - go
+    - golang-migrate
+    - imagemagick
+    - node
+    - openjdk@21
+    - sevenzip
+    - shellcheck
+    - telnet
+    - wget
+    - yq
+    # keep-sorted end
+
+  pacman:
+    # keep-sorted start
+    - 7zip
+    - base-devel
+    - dust
+    - fd
+    - ffmpeg
+    - github-cli
+    - go
+    - go-yq
+    - imagemagick
+    - inetutils
+    - nodejs
+    - shellcheck
+    - wget
+    # keep-sorted end
+
+addons:
+  homebrew:
+    taps:
+      # keep-sorted start
+      - felixkratz/formulae # sketchybar
+      - grishka/grishka     # neardrop
+      - lzt1008/powerflow   # powerflow
+      - nikitabobko/tap     # aerospace
+      # keep-sorted end
+
+    casks:
+      # keep-sorted start
+      - aerospace
+      - android-commandlinetools
+      - android-file-transfer
+      - android-platform-tools
+      - audacity
+      - codex
+      - docker-desktop
+      - etcher
+      - font-fira-sans
+      - font-iosevka
+      - font-ioskeley-mono
+      - font-ioskeley-mono-term-nerd-font
+      - font-monocraft
+      - font-source-code-pro
+      - font-source-serif-4
+      - font-symbols-only-nerd-font
+      - foobar2000
+      - ghostty
+      - gimp
+      - hammerspoon
+      - handbrake-app
+      - iina
+      - keepassxc
+      - krita
+      - linearmouse
+      - localsend
+      - lulu
+      - monitorcontrol
+      - neardrop
+      - neovide-app
+      - netnewswire
+      - obs
+      - obsidian
+      - ollama-app
+      - openmtp
+      - pearcleaner
+      - powerflow
+      - rustdesk
+      - syncthing-app
+      - utm
+      - vlc
+      # keep-sorted end

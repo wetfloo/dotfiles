@@ -1,0 +1,30 @@
+- name: Set up development environment
+  # `groups['all`]` contains all hosts from an inventory,
+  # including the ones from `ungrouped` group.
+  #
+  # If no inventory was passed, and `target_hosts` wasn't set
+  # default to `localhost`.
+  #
+  # If you're gonna use `localhost` as one of your managed nodes,
+  # use this form:
+  #
+  # ```
+  # ansible-playbook ansible/dev.yaml \
+  #   -i 'server1,server2,' \
+  #   -e 'target_hosts=all,localhost'
+  # ```
+  hosts: >-
+    {{
+      target_hosts |
+      default(
+        'all' if groups['all']
+        else 'localhost'
+      )
+    }}
+  gather_facts: true
+  roles:
+    - bootstrap
+    - packages
+    - dotfiles
+    - cargo
+    - tmux

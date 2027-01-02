@@ -1,0 +1,26 @@
+package_manager: "{{ ansible_package_use | default(ansible_facts['pkg_mgr'] | lower) }}"
+
+projects_user_dir: >-
+  {{
+    [
+      ansible_facts['user_dir'],
+      'Projects',
+    ] | path_join
+  }}
+
+dev_environment:
+  PATH: >-
+    {{
+      (
+        [
+          [ansible_facts['user_dir'], '.cargo', 'bin'] | path_join,
+          [ansible_facts['user_dir'], '.local', 'bin'] | path_join,
+        ]
+        + (
+          ['/opt/homebrew/bin', '/usr/local/bin']
+          if package_manager == 'homebrew'
+          else []
+        )
+        + [ansible_facts['env']['PATH']]
+      ) | join(':')
+    }}

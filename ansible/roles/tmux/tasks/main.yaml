@@ -1,0 +1,30 @@
+- name: Install tmux
+  ansible.builtin.package:
+    state: present
+    name:
+      - tmux
+  become: "{{ package_manager != 'homebrew' }}"
+
+- name: Install TPM
+  ansible.builtin.git:
+    repo: https://github.com/tmux-plugins/tpm
+    dest: "{{ [ansible_facts['user_dir'], '.config', 'tmux', 'plugins', 'tpm'] | path_join }}"
+    update: false
+  environment: "{{ dev_environment }}"
+  notify:
+    - Source tmux configuration
+
+- name: Install plugins declared in tmux.conf
+  ansible.builtin.shell: |
+    set -e
+    [ -f "$HOME/.config/tmux/tmux.conf" ] || exit 0
+    if tmux has-session 2>/dev/null; then
+      tmux set-environment -g TMUX_PLUGIN_MANAGER_PATH "$TMUX_PLUGIN_MANAGER_PATH"
+    fi
+    exec "${TMUX_PLUGIN_MANAGER_PATH}tpm/bin/install_plugins"
+  environment:
+    PATH: "{{ dev_environment.PATH }}"
+    TMUX_PLUGIN_MANAGER_PATH: "{{ ansible_facts['user_dir'] }}/.config/tmux/plugins/"
+  register: tpm_plugins
+  changed_when: "'download success' in tpm_plugins.stdout"
+  notify: Source tmux configuration
