@@ -1,16 +1,17 @@
 [include]
-	path = {{ joinPath .chezmoi.workingTree "config" "git" "gitconfig_global" }}
+	path = {{ joinPath .chezmoi.workingTree "config" "git" "gitconfig_global" | replace "\\" "/" | quote }}
 [user]
 	name = {{ .gitName }}
 	email = {{ .gitEmail }}
 	signingKey = 9E46F5D906EBA88C1951FB75D167CD793D9C3790
 [gpg]
 	format = openpgp
-{{ if eq .chezmoi.os "windows" }}
-{{- with lookPath "gpg.exe" }}
+{{- with and (eq .chezmoi.os "windows") (lookPath "gpg.exe") }}
 	program = {{ . | replace "\\" "/" | quote }}
 {{- end }}
 [core]
+	excludesFile = {{ joinPath .chezmoi.workingTree "config" "git" "gitignore_global" | replace "\\" "/" | quote }}
+{{- if eq .chezmoi.os "windows" }}
 	longpaths = true
 {{ with lookPath "ssh.exe" }}
     sshCommand = {{ . | replace "\\" "/" | shellQuote | quote }}
