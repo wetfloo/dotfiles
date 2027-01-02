@@ -10,6 +10,10 @@ set -gx VISUAL "$EDITOR"
 set -g fish_prompt_pwd_full_dirs 2
 set -g fish_prompt_pwd_dir_length 3
 
+if isatty stdin
+	set -gx GPG_TTY (tty)
+end
+
 # Source modular config files
 for file in ~/.config/fish/conf.d/*.fish
 	source $file
