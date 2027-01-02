@@ -3,7 +3,7 @@
 set -euo pipefail
 
 if [[ $# -ne 1 || -z $1 ]]; then
-	printf 'Usage: tmux_join DIRECTORY\n' >&2
+	printf 'Usage: tmux-join DIRECTORY\n' >&2
 	exit 1
 fi
 

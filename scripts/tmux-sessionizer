@@ -21,4 +21,4 @@ if [[ -z $selected ]]; then
 	exit 0
 fi
 
-exec tmux_join "$selected"
+exec tmux-join "$selected"

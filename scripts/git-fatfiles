@@ -7,7 +7,7 @@ export LC_ALL=C
 
 usage() {
 	cat <<'USAGE'
-Usage: git_fatfiles [--directories] [--[no]sum|-s] [--[no]deleted] [--[no]units|-u]
+Usage: git-fatfiles [--directories] [--[no]sum|-s] [--[no]deleted] [--[no]units|-u]
 
 Show compressed on-disk blob sizes across all Git history, smallest first.
   --directories  Aggregate by immediate parent directory (root files use .).
