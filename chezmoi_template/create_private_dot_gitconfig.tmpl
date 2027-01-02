@@ -15,7 +15,7 @@
 	longpaths = true
 {{- with lookPath "ssh.exe" }}
 	sshCommand = {{ . | replace "\\" "/" | shellQuote | quote }}
-{{ end }}
+{{ end -}}
 {{- with lookPath "ssh-keygen.exe" }}
 [gpg "ssh"]
 	program = program = {{ . | replace "\\" "/" | quote }}
