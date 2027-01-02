@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+key=$(git config --get user.signingkey) || key=
+if [[ -z $key ]]; then
+	echo 'Git user.signingkey is not set' >&2
+	exit 1
+fi
+
+exec gpg --local-user "$key" --detach-sign --output - </dev/null >/dev/null
