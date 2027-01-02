@@ -4,6 +4,10 @@ export COLORTERM='truecolor'
 export EDITOR='nvim'
 export VISUAL="$EDITOR"
 
+if [ -t 0 ]; then
+	export GPG_TTY=$(tty)
+fi
+
 path=("$HOME/.local/bin" $path)
 
 (( $+commands[sccache] )) && export RUSTC_WRAPPER=sccache
