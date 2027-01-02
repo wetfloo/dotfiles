@@ -6,5 +6,3 @@ gui:
 update:
   method: never
   days: 0
-git:
-  overrideGpg: true
